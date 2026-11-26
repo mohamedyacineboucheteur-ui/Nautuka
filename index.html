@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوشطر للسياحة البحرية — رحلات وخدمات في وهران</title>
+  <title>Boucheteur Tourisme Maritime — Sorties Mer, Packs & Services à Oran</title>
   <style>
     :root {
-      --bg: #eef6fb;
+      --bg: #f4f7fa;
       --card: #ffffff;
-      --ink: #0a2540;
-      --muted: #4b657d;
-      --primary: #0672a8;
-      --primary-dark: #044a6e;
-      --sea-light: #dff2fc;
-      --border: #cfe3f0;
-      --success: #0d7a55;
+      --ink: #102438;
+      --muted: #5b7083;
+      --primary: #0b6fa4;
+      --primary-dark: #074c72;
+      --accent: #e6f3fa;
+      --border: #dfe8f0;
+      --promo: #c62828;
+      --wa: #168055;
     }
 
     * {
@@ -31,21 +32,30 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.55;
+    }
+
+    .topbar {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-size: 0.82rem;
+      padding: 7px 18px;
+      text-align: center;
+      font-weight: 600;
     }
 
     header {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      background: var(--card);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 40;
-      padding: 13px 20px;
+      z-index: 50;
+      padding: 12px 18px;
+      box-shadow: 0 2px 10px rgba(16, 36, 56, 0.04);
     }
 
-    .nav {
-      max-width: 1160px;
+    .header-inner {
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -54,36 +64,38 @@
       gap: 12px;
     }
 
-    .brand {
-      font-size: 1.18rem;
+    .logo {
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--primary-dark);
+      text-decoration: none;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .nav-links {
+    .main-nav {
       display: flex;
-      gap: 16px;
       flex-wrap: wrap;
-      font-size: 0.92rem;
-      font-weight: 600;
+      gap: 14px;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
     }
 
-    .nav-links a {
-      text-decoration: none;
+    .main-nav a {
       color: var(--ink);
+      text-decoration: none;
     }
 
-    .nav-links a:hover {
+    .main-nav a:hover {
       color: var(--primary);
     }
 
-    .nav-controls {
+    .header-actions {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
     }
 
@@ -92,633 +104,745 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--ink);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
-    button:hover,
-    select:hover {
+    select:hover,
+    button:hover {
       border-color: var(--primary);
     }
 
     .hero {
       position: relative;
-      min-height: 440px;
+      min-height: 430px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       color: #ffffff;
-      padding: 64px 20px;
+      padding: 56px 20px;
       background:
-        linear-gradient(180deg, rgba(4, 58, 88, 0.72), rgba(7, 114, 168, 0.78)),
+        linear-gradient(180deg, rgba(7, 47, 74, 0.72), rgba(11, 111, 164, 0.78)),
         url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
     }
 
-    .hero-inner {
-      max-width: 780px;
-      z-index: 2;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .hero-content {
+      max-width: 820px;
     }
 
     .hero h1 {
-      font-size: clamp(1.7rem, 3.8vw, 2.55rem);
-      font-weight: 800;
+      font-size: clamp(1.55rem, 3.6vw, 2.4rem);
+      font-weight: 900;
       margin-bottom: 12px;
+      letter-spacing: 0.3px;
     }
 
     .hero p {
-      font-size: 1.02rem;
-      opacity: 0.96;
-      margin-bottom: 24px;
+      font-size: 0.98rem;
+      opacity: 0.95;
+      margin-bottom: 22px;
     }
 
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
+    .hero-tabs {
+      display: inline-flex;
       flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
     }
 
-    .btn-light {
+    .hero-tab {
       background: #ffffff;
       color: var(--primary-dark);
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
     }
 
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.12);
+    .hero-tab.secondary {
+      background: rgba(255, 255, 255, 0.2);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none;
     }
 
-    .container {
-      max-width: 1160px;
-      margin: 34px auto;
-      padding: 0 20px;
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 18px;
     }
 
-    .section-head {
+    .section-block {
+      margin-bottom: 38px;
+    }
+
+    .section-header {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
     }
 
-    .section-head h2 {
-      font-size: 1.38rem;
+    .section-header h2 {
+      font-size: 1.28rem;
+      font-weight: 800;
       color: var(--primary-dark);
     }
 
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    .see-all {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
     }
 
-    .filter-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .grid {
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
     }
 
-    .card {
+    .offer-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 8px 22px rgba(10, 37, 64, 0.05);
+      box-shadow: 0 4px 14px rgba(16, 36, 56, 0.04);
     }
 
-    .card-img {
+    .offer-thumb {
       width: 100%;
-      height: 185px;
+      height: 175px;
       object-fit: cover;
       display: block;
-      background: var(--sea-light);
+      background: var(--accent);
     }
 
-    .card-body {
-      padding: 16px 18px 18px;
+    .offer-body {
+      padding: 14px 15px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       flex: 1;
     }
 
-    .badge {
+    .offer-tag {
       display: inline-block;
-      background: var(--sea-light);
+      background: var(--accent);
       color: var(--primary-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 9px;
-    }
-
-    .card-title {
-      font-size: 1.1rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      margin-bottom: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .offer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
       color: var(--ink);
+      margin-bottom: 6px;
     }
 
-    .card-meta {
-      font-size: 0.85rem;
+    .offer-meta {
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 9px;
-    }
-
-    .card-desc {
-      font-size: 0.91rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .price-box {
-      border-top: 1px solid var(--border);
-      padding-top: 11px;
       margin-bottom: 12px;
     }
 
-    .price {
-      font-size: 1.18rem;
-      font-weight: 800;
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-current {
+      font-size: 1.08rem;
+      font-weight: 900;
       color: var(--primary-dark);
     }
 
-    .unit {
-      font-size: 0.84rem;
+    .price-old {
+      font-size: 0.82rem;
       color: var(--muted);
+      text-decoration: line-through;
     }
 
-    .btn-book {
+    .promo-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--promo);
+      background: #fdecec;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .btn-reserve {
       display: block;
       text-align: center;
       text-decoration: none;
-      background: var(--success);
+      background: var(--wa);
       color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
     }
 
-    .btn-book:hover {
+    .btn-reserve:hover {
       opacity: 0.92;
     }
 
-    .gallery-section {
-      margin-top: 42px;
-    }
-
-    .gallery-grid {
+    .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
     }
 
-    .gallery-item {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--card);
-      height: 210px;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-caption {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      padding: 10px 12px;
-      background: linear-gradient(transparent, rgba(5, 32, 54, 0.85));
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .info-grid {
-      margin-top: 42px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-
-    .info-box {
+    .feature-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 12px;
+      padding: 16px;
     }
 
-    .info-box h3 {
-      font-size: 1.14rem;
+    .feature-box h3 {
+      font-size: 0.98rem;
       color: var(--primary-dark);
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
-    .info-box ul {
-      padding-inline-start: 20px;
+    .feature-box p {
+      font-size: 0.86rem;
       color: var(--muted);
-    }
-
-    .info-box li {
-      margin-bottom: 7px;
     }
 
     footer {
-      margin-top: 44px;
-      background: var(--card);
-      border-top: 1px solid var(--border);
+      background: #0c2236;
+      color: #dce8f2;
+      padding: 34px 18px 20px;
+      margin-top: 30px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 0.84rem;
+      color: #b7cade;
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    .footer-col a {
+      color: #b7cade;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
       text-align: center;
-      padding: 24px 20px;
-      color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.8rem;
+      color: #9cb3c7;
     }
   </style>
 </head>
 <body>
+  <div class="topbar" id="topbar-text">
+    ⚓ Boucheteur Tourisme Maritime — Sorties côtières de jour à Oran (Aïn El Turk / Cap Falcon) • Réservation WhatsApp
+  </div>
+
   <header>
-    <div class="nav">
-      <div class="brand" id="brand-name">⚓ بوشطر للسياحة البحرية</div>
-      <nav class="nav-links">
-        <a href="#offers" id="nav-offers">العروض</a>
-        <a href="#gallery" id="nav-gallery">مشاهد الساحل</a>
-        <a href="#rules" id="nav-rules">الضوابط</a>
+    <div class="header-inner">
+      <a href="#" class="logo" id="brand-logo">⚓ BOUCHETEUR TOURISME MARITIME</a>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="#sec-trips" data-nav="trips">SORTIES MER</a>
+        <a href="#sec-packages" data-nav="packages">PACKS & SÉJOURS</a>
+        <a href="#sec-services" data-nav="services">SERVICES & ACCUEIL</a>
+        <a href="#sec-rules" data-nav="rules">CONDITIONS</a>
       </nav>
-      <div class="nav-controls">
+
+      <div class="header-actions">
         <select id="lang-select" aria-label="Language">
-          <option value="ar">العربية</option>
-          <option value="fr">Français</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="ar">🇩🇿 العربية</option>
+          <option value="en">🇬🇧 English</option>
         </select>
         <select id="curr-select" aria-label="Currency">
-          <option value="DZD">DZD (د.ج)</option>
-          <option value="EUR">EUR (€)</option>
+          <option value="EUR">€ EUR</option>
+          <option value="DZD">DZD</option>
         </select>
       </div>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-inner">
-      <span class="hero-tag" id="hero-tag">بوشطر للسياحة البحرية • وهران، عين الترك & رأس فالكون</span>
-      <h1 id="hero-title">بوشطر للسياحة البحرية في وهران</h1>
+    <div class="hero-content">
+      <h1 id="hero-title">VOTRE EXPÉRIENCE MER & CÔTE À ORAN</h1>
       <p id="hero-sub">
-        رحلات نزهة بحرية ساحلية نهارية في محيط عين الترك ورأس فالكون بتنظيم واضح وحجز مباشر عبر واتساب وفق حالة البحر والضوابط الملاحية.
+        Sorties côtières de jour, formules familiales et organisation d'accueil autour d'Aïn El Turk et du Cap Falcon avec réservation directe sur WhatsApp.
       </p>
-      <div class="hero-actions">
-        <a href="#offers" class="btn-light" id="hero-cta-offers">استعرض الباقات</a>
-        <a href="#gallery" class="btn-outline" id="hero-cta-gallery">شاهد أجواء البحر</a>
+      <div class="hero-tabs">
+        <a href="#sec-trips" class="hero-tab" id="tab-trips">SORTIES MER</a>
+        <a href="#sec-packages" class="hero-tab secondary" id="tab-packages">PACKS</a>
+        <a href="#sec-services" class="hero-tab secondary" id="tab-services">SERVICES</a>
       </div>
     </div>
   </section>
 
-  <main class="container">
-    <div class="section-head" id="offers">
-      <h2 id="offers-heading">عروض بوشطر للسياحة البحرية</h2>
-      <div class="filters" id="filters"></div>
-    </div>
-
-    <div class="grid" id="offers-grid"></div>
-
-    <section class="gallery-section" id="gallery">
-      <div class="section-head">
-        <h2 id="gallery-heading">أجواء الساحل والرحلات البحرية</h2>
+  <main class="wrap">
+    <section class="section-block" id="sec-trips">
+      <div class="section-header">
+        <h2 id="head-trips">Sorties en mer disponibles à la réservation</h2>
+        <a href="#sec-rules" class="see-all" id="see-rules-1">VOIR CONDITIONS →</a>
       </div>
-      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="cards-grid" id="grid-trips"></div>
     </section>
 
-    <section class="info-grid" id="rules">
-      <div class="info-box">
-        <h3 id="rules-title">ضوابط الرحلات والتشغيل</h3>
-        <ul id="rules-list"></ul>
+    <section class="section-block" id="sec-packages">
+      <div class="section-header">
+        <h2 id="head-packages">Packs balade & formules côtières</h2>
+        <a href="#sec-rules" class="see-all" id="see-rules-2">VOIR CONDITIONS →</a>
       </div>
-      <div class="info-box">
-        <h3 id="faq-title">ملاحظات مهمة قبل الحجز</h3>
-        <ul id="faq-list"></ul>
+      <div class="cards-grid" id="grid-packages"></div>
+    </section>
+
+    <section class="section-block" id="sec-services">
+      <div class="section-header">
+        <h2 id="head-services">Accompagnement & services d'accueil à Oran</h2>
+        <a href="#sec-rules" class="see-all" id="see-rules-3">VOIR CONDITIONS →</a>
       </div>
+      <div class="cards-grid" id="grid-services"></div>
+    </section>
+
+    <section class="section-block" id="sec-rules">
+      <div class="section-header">
+        <h2 id="head-rules">Pourquoi réserver avec Boucheteur Tourisme Maritime</h2>
+      </div>
+      <div class="features-grid" id="features-grid"></div>
     </section>
   </main>
 
-  <footer id="footer-text">
-    بوشطر للسياحة البحرية — وهران، الساحل الغربي • منصة عرض وحجز على GitHub Pages.
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4 id="f-col1-title">Boucheteur Tourisme Maritime</h4>
+        <p id="f-col1-desc">
+          Présentation de sorties côtières de jour et services d'accueil autour d'Aïn El Turk, Cap Falcon et Oran.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4 id="f-col2-title">Rubriques</h4>
+        <ul id="f-col2-list"></ul>
+      </div>
+      <div class="footer-col">
+        <h4 id="f-col3-title">Contact & Réservation</h4>
+        <ul id="f-col3-list"></ul>
+      </div>
+    </div>
+    <div class="footer-bottom" id="footer-bottom">
+      Boucheteur Tourisme Maritime — Oran, Algérie • Déployable sur GitHub Pages.
+    </div>
   </footer>
 
   <script>
     const CONFIG = {
-      brandAr: "⚓ بوشطر للسياحة البحرية",
-      brandFr: "⚓ Boucheteur Tourisme Maritime",
-      whatsapp: "213658900112", // استبدله برقم واتساب الخاص بالمشروع بالصيغة الدولية
+      whatsapp: "213658900112", // Remplacer par le numéro WhatsApp international réel
       eurRate: 250
     };
 
-    // يمكنك استبدال روابط الصور بروابط صورك المحلية داخل المستودع مثل: "images/cap-falcon.jpg"
-    const OFFERS = [
-      {
-        category: "trips",
-        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80",
-        badgeAr: "نزهة قصيرة • نهارية",
-        badgeFr: "Balade courte • De jour",
-        titleAr: "جولة ساحلية رأس فالكون",
-        titleFr: "Balade côtière Cap Falcon",
-        metaAr: "📍 عين الترك / رأس فالكون • ⏱️ ~45–60 دقيقة",
-        metaFr: "📍 Aïn El Turk / Cap Falcon • ⏱️ ~45–60 min",
-        descAr: "جولة بحرية نهارية مريحة ضمن الحدود الملاحية المسموح بها من ميناء القيد مع تجهيزات السلامة.",
-        descFr: "Sortie diurne confortable dans la limite autorisée depuis le port d'attache avec sécurité.",
-        priceDzd: 18000,
-        unitAr: "للرحلة",
-        unitFr: "par sortie"
-      },
-      {
-        category: "trips",
-        image: "https://images.unsplash.com/photo-1500514966906-fe245eea9344?auto=format&fit=crop&w=900&q=80",
-        badgeAr: "رحلة متوسطة • نهارية",
-        badgeFr: "Sortie moyenne • De jour",
-        titleAr: "جولة الساحل الغربي واستراحة بحرية",
-        titleFr: "Côte ouest & pause détente en mer",
-        metaAr: "📍 محيط عين الترك • ⏱️ ~1.5–2 ساعة",
-        metaFr: "📍 Environs d'Aïn El Turk • ⏱️ ~1h30–2h",
-        descAr: "مسار ساحلي نهارًا فقط يراعي حالة البحر مع وقت للراحة والتصوير والعودة الآمنة قبل نهاية النهار.",
-        descFr: "Itinéraire côtier de jour uniquement selon l'état de la mer avec pause photo et retour sûr.",
-        priceDzd: 28000,
-        unitAr: "للرحلة",
-        unitFr: "par sortie"
-      },
-      {
-        category: "packages",
-        image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=900&q=80",
-        badgeAr: "باقة عائلية • حجز مسبق",
-        badgeFr: "Pack familial • Réservation",
-        titleAr: "باقة نزهة عائلية أو لمجموعة صغيرة",
-        titleFr: "Pack familial ou petit groupe",
-        metaAr: "📍 عين الترك • 👥 مقاعد محدودة",
-        metaFr: "📍 Aïn El Turk • 👥 Places limitées",
-        descAr: "برمجة منظمة للعائلات والمجموعات الصغيرة في إطار احترام الضوابط وسعة القارب المحددة.",
-        descFr: "Organisation adaptée aux familles et petits groupes dans le respect des règles et places.",
-        priceDzd: 35000,
-        unitAr: "للباقة",
-        unitFr: "par pack"
-      },
-      {
-        category: "services",
-        image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
-        badgeAr: "تنسيق ومرافقة",
-        badgeFr: "Coordination & accueil",
-        titleAr: "تنظيم زيارة وبرنامج رحلة في وهران",
-        titleFr: "Organisation sortie & accueil Oran",
-        metaAr: "📍 وهران / عين الترك • 💬 تأكيد مسبق",
-        metaFr: "📍 Oran / Aïn El Turk • 💬 Confirmation préalable",
-        descAr: "مساعدة الزوار والمصطافين على تنسيق المواعيد وتعليمات الوصول ونقطة الانطلاق قبل الرحلة.",
-        descFr: "Aide aux visiteurs pour coordonner les horaires, l'accès et le point de départ.",
-        priceDzd: 12000,
-        unitAr: "للخدمة",
-        unitFr: "par prestation"
-      }
-    ];
-
-    const GALLERY = [
-      {
-        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
-        capAr: "مياه ساحلية وهدوء البحر",
-        capFr: "Eaux côtières & calme marin"
-      },
-      {
-        image: "https://images.unsplash.com/photo-1528154291023-a6525fabe5b4?auto=format&fit=crop&w=900&q=80",
-        capAr: "إبحار نهاري مريح",
-        capFr: "Navigation diurne agréable"
-      },
-      {
-        image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
-        capAr: "زرقة المتوسط وأمواج الساحل",
-        capFr: "Bleu méditerranéen & côte"
-      },
-      {
-        image: "https://images.unsplash.com/photo-1476673160081-cf065607f449?auto=format&fit=crop&w=900&q=80",
-        capAr: "أفق بحري مفتوح في النهار",
-        capFr: "Horizon marin de jour"
-      }
-    ];
-
-    const TEXTS = {
-      ar: {
-        dir: "rtl",
-        title: "بوشطر للسياحة البحرية — رحلات وخدمات في وهران",
-        navOffers: "العروض",
-        navGallery: "مشاهد الساحل",
-        navRules: "الضوابط",
-        heroTag: "بوشطر للسياحة البحرية • وهران، عين الترك & رأس فالكون",
-        heroTitle: "بوشطر للسياحة البحرية في وهران",
-        heroSub: "رحلات نزهة بحرية ساحلية نهارية في محيط عين الترك ورأس فالكون بتنظيم واضح وحجز مباشر عبر واتساب وفق حالة البحر والضوابط الملاحية.",
-        ctaOffers: "استعرض الباقات",
-        ctaGallery: "شاهد أجواء البحر",
-        offersHeading: "عروض بوشطر للسياحة البحرية",
-        galleryHeading: "أجواء الساحل والرحلات البحرية",
-        filters: {
-          all: "الكل",
-          trips: "رحلات بحرية",
-          packages: "باقات",
-          services: "تنسيق وخدمات"
+    // Remplacez les URL d'images par vos propres images (ex: "images/cap-falcon.jpg")
+    const DATA = {
+      trips: [
+        {
+          image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80",
+          tag: { fr: "Sortie de jour", ar: "رحلة نهارية", en: "Day Trip" },
+          title: {
+            fr: "Sortie Côtière Cap Falcon — Balade Mer & Détente, Oran",
+            ar: "جولة ساحلية رأس فالكون — نزهة بحرية واسترخاء، وهران",
+            en: "Cap Falcon Coastal Trip — Boat Ride & Relaxation, Oran"
+          },
+          meta: {
+            fr: "Aïn El Turk / Cap Falcon • ~45–60 min • De jour",
+            ar: "عين الترك / رأس فالكون • ~45–60 دقيقة • نهارًا",
+            en: "Aïn El Turk / Cap Falcon • ~45–60 min • Daytime"
+          },
+          priceDzd: 18000,
+          oldPriceDzd: 22000,
+          unit: { fr: "/ sortie", ar: "/ رحلة", en: "/ trip" }
         },
-        bookBtn: "احجز عبر واتساب",
-        rulesTitle: "ضوابط الرحلات والتشغيل",
-        rules: [
-          "تُبرمج الرحلات البحرية في النهار فقط وضمن الحدود الملاحية المسموح بها من ميناء القيد.",
-          "تخضع جميع الخرجات لحالة البحر والرياح والرؤية؛ وقد يتم التأجيل أو التعديل حفاظًا على السلامة.",
-          "ارتداء سترات النجاة والالتزام بتعليمات القيادة والسلامة شرط أساسي لكل راكب."
-        ],
-        faqTitle: "ملاحظات مهمة قبل الحجز",
-        faq: [
-          "الأماكن محدودة ويُفضّل الحجز المسبق عبر واتساب لتأكيد التوقيت ونقطة الانطلاق.",
-          "الأسعار المعروضة قابلة للتحديث حسب الموسم، ومدة الجولة، وطبيعة الباقة المتفق عليها.",
-          "يُرجى الوصول قبل موعد الانطلاق بوقت كافٍ لاستكمال إجراءات الصعود والسلامة."
-        ],
-        footer: "بوشطر للسياحة البحرية — وهران، الساحل الغربي • منصة عرض وحجز على GitHub Pages."
-      },
+        {
+          image: "https://images.unsplash.com/photo-1500514966906-fe245eea9344?auto=format&fit=crop&w=900&q=80",
+          tag: { fr: "Côte Ouest", ar: "الساحل الغربي", en: "West Coast" },
+          title: {
+            fr: "Balade Côte Ouest Oran — Navigation & Pause Photo",
+            ar: "جولة الساحل الغربي لوهران — إبحار واستراحة تصوير",
+            en: "Oran West Coast Ride — Cruise & Photo Stop"
+          },
+          meta: {
+            fr: "Environs d'Aïn El Turk • ~1h30–2h • De jour",
+            ar: "محيط عين الترك • ~1.5–2 ساعة • نهارًا",
+            en: "Aïn El Turk Area • ~1.5–2h • Daytime"
+          },
+          priceDzd: 28000,
+          oldPriceDzd: 32000,
+          unit: { fr: "/ sortie", ar: "/ رحلة", en: "/ trip" }
+        },
+        {
+          image: "https://images.unsplash.com/photo-1528154291023-a6525fabe5b4?auto=format&fit=crop&w=900&q=80",
+          tag: { fr: "Découverte", ar: "استكشاف ساحلي", en: "Coastal Discovery" },
+          title: {
+            fr: "Sortie Mer Matinale — Littoral d'Aïn El Turk, Oran",
+            ar: "رحلة بحرية صباحية — ساحل عين الترك، وهران",
+            en: "Morning Sea Ride — Aïn El Turk Coast, Oran"
+          },
+          meta: {
+            fr: "Aïn El Turk • Places limitées • Mer calme",
+            ar: "عين الترك • مقاعد محدودة • حسب حالة البحر",
+            en: "Aïn El Turk • Limited seats • Weather dependent"
+          },
+          priceDzd: 16000,
+          oldPriceDzd: 20000,
+          unit: { fr: "/ sortie", ar: "/ رحلة", en: "/ trip" }
+        }
+      ],
+      packages: [
+        {
+          image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=900&q=80",
+          tag: { fr: "Pack Familial", ar: "باقة عائلية", en: "Family Pack" },
+          title: {
+            fr: "Pack Familial Sortie Mer — Aïn El Turk, Oran",
+            ar: "باقة عائلية لنزهة بحرية — عين الترك، وهران",
+            en: "Family Sea Trip Pack — Aïn El Turk, Oran"
+          },
+          meta: {
+            fr: "Aïn El Turk • Réservation préalable • De jour",
+            ar: "عين الترك • حجز مسبق • نهارًا",
+            en: "Aïn El Turk • Advance booking • Daytime"
+          },
+          priceDzd: 35000,
+          oldPriceDzd: 40000,
+          unit: { fr: "/ pack", ar: "/ باقة", en: "/ pack" }
+        },
+        {
+          image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
+          tag: { fr: "Groupe Privé", ar: "مجموعة خاصة", en: "Private Group" },
+          title: {
+            fr: "Formule Groupe Côte d'Oran — Sortie Organisée",
+            ar: "باقة مجموعة ساحل وهران — رحلة منظمة",
+            en: "Oran Coast Group Formula — Organized Ride"
+          },
+          meta: {
+            fr: "Cap Falcon / Aïn El Turk • Selon météo",
+            ar: "رأس فالكون / عين الترك • حسب حالة البحر",
+            en: "Cap Falcon / Aïn El Turk • Weather permitting"
+          },
+          priceDzd: 32000,
+          oldPriceDzd: 36000,
+          unit: { fr: "/ pack", ar: "/ باقة", en: "/ pack" }
+        },
+        {
+          image: "https://images.unsplash.com/photo-1476673160081-cf065607f449?auto=format&fit=crop&w=900&q=80",
+          tag: { fr: "Escapade", ar: "نزهة بحرية", en: "Getaway" },
+          title: {
+            fr: "Escapade Côtière — Horizon Oran & Détente",
+            ar: "نزهة ساحلية — أفق وهران واسترخاء",
+            en: "Coastal Getaway — Oran Horizon & Relaxation"
+          },
+          meta: {
+            fr: "Oran Ouest • Créneau de jour",
+            ar: "غرب وهران • فترة نهارية",
+            en: "West Oran • Daytime slot"
+          },
+          priceDzd: 24000,
+          oldPriceDzd: 28000,
+          unit: { fr: "/ pack", ar: "/ باقة", en: "/ pack" }
+        }
+      ],
+      services: [
+        {
+          image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
+          tag: { fr: "Accueil & Infos", ar: "استقبال وتنسيق", en: "Hosting & Info" },
+          title: {
+            fr: "Coordination & Préparation Sortie Mer à Oran",
+            ar: "تنسيق وتحضير رحلة بحرية في وهران",
+            en: "Sea Trip Coordination & Prep in Oran"
+          },
+          meta: {
+            fr: "Oran / Aïn El Turk • Confirmation WhatsApp",
+            ar: "وهران / عين الترك • تأكيد واتساب",
+            en: "Oran / Aïn El Turk • WhatsApp confirmation"
+          },
+          priceDzd: 12000,
+          oldPriceDzd: 15000,
+          unit: { fr: "/ service", ar: "/ خدمة", en: "/ service" }
+        },
+        {
+          image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+          tag: { fr: "Séjour Côte", ar: "إقامة ونزهة", en: "Coast Stay" },
+          title: {
+            fr: "Programme Journée Côtière — Aïn El Turk, Oran",
+            ar: "برنامج يوم ساحلي — عين الترك، وهران",
+            en: "Coastal Day Plan — Aïn El Turk, Oran"
+          },
+          meta: {
+            fr: "Aïn El Turk • Programme de jour",
+            ar: "عين الترك • برنامج نهاري",
+            en: "Aïn El Turk • Daytime schedule"
+          },
+          priceDzd: 19000,
+          oldPriceDzd: 23000,
+          unit: { fr: "/ programme", ar: "/ برنامج", en: "/ plan" }
+        },
+        {
+          image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80",
+          tag: { fr: "Assistance", ar: "مرافقة وتوجيه", en: "Assistance" },
+          title: {
+            fr: "Orientation Point d'Embarquement & Consignes Mer",
+            ar: "توجيه نقطة الانطلاق وتعليمات البحر",
+            en: "Embarkation Guidance & Sea Brief"
+          },
+          meta: {
+            fr: "Aïn El Turk • Accompagnement direct",
+            ar: "عين الترك • متابعة مباشرة",
+            en: "Aïn El Turk • Direct guidance"
+          },
+          priceDzd: 10000,
+          oldPriceDzd: 12000,
+          unit: { fr: "/ service", ar: "/ خدمة", en: "/ service" }
+        }
+      ]
+    };
+
+    const I18N = {
       fr: {
         dir: "ltr",
-        title: "Boucheteur Tourisme Maritime — Sorties mer et services à Oran",
-        navOffers: "Offres",
-        navGallery: "Littoral",
-        navRules: "Conditions",
-        heroTag: "Boucheteur Tourisme Maritime • Oran, Aïn El Turk & Cap Falcon",
-        heroTitle: "Boucheteur Tourisme Maritime à Oran",
-        heroSub: "Sorties côtières de jour autour d'Aïn El Turk et du Cap Falcon avec horaires clairs et réservation directe sur WhatsApp selon l'état de la mer.",
-        ctaOffers: "Voir les packs",
-        ctaGallery: "Ambiance mer",
-        offersHeading: "Offres Boucheteur Tourisme Maritime",
-        galleryHeading: "Ambiance côtière & sorties en mer",
-        filters: {
-          all: "Tout",
-          trips: "Sorties mer",
-          packages: "Packs",
-          services: "Coordination"
-        },
-        bookBtn: "Réserver sur WhatsApp",
-        rulesTitle: "Conditions d'exploitation",
-        rules: [
-          "Les sorties en mer s'effectuent de jour uniquement dans les limites autorisées depuis le port d'attache.",
-          "Chaque départ dépend de l'état de la mer, du vent et de la sécurité ; un report reste possible.",
-          "Le port du gilet de sauvetage et le respect des consignes à bord sont obligatoires."
+        topbar: "⚓ Boucheteur Tourisme Maritime — Sorties côtières de jour à Oran (Aïn El Turk / Cap Falcon) • Réservation WhatsApp",
+        logo: "⚓ BOUCHETEUR TOURISME MARITIME",
+        nav: { trips: "SORTIES MER", packages: "PACKS", services: "SERVICES", rules: "CONDITIONS" },
+        heroTitle: "VOTRE EXPÉRIENCE MER & CÔTE À ORAN",
+        heroSub: "Sorties côtières de jour, formules familiales et organisation d'accueil autour d'Aïn El Turk et du Cap Falcon avec réservation directe sur WhatsApp.",
+        tabTrips: "SORTIES MER",
+        tabPackages: "PACKS",
+        tabServices: "SERVICES",
+        headTrips: "Sorties en mer disponibles à la réservation",
+        headPackages: "Packs balade & formules côtières",
+        headServices: "Accompagnement & services d'accueil à Oran",
+        headRules: "Pourquoi réserver avec Boucheteur Tourisme Maritime",
+        seeRules: "VOIR CONDITIONS →",
+        promo: "PROMO",
+        reserve: "RÉSERVER",
+        features: [
+          { title: "Navigation de jour", desc: "Sorties programmées de jour uniquement dans les limites autorisées depuis le port d'attache." },
+          { title: "Sécurité & météo", desc: "Chaque sortie dépend de l'état de la mer et du vent ; un report reste possible pour la sécurité." },
+          { title: "Réservation directe", desc: "Contact et confirmation rapides via WhatsApp avec précision des horaires et points de rendez-vous." },
+          { title: "Cadre structuré", desc: "Places limitées, consignes claires à bord et organisation soignée pour familles et groupes." }
         ],
-        faqTitle: "Informations avant réservation",
-        faq: [
-          "Les places sont limitées : la réservation préalable sur WhatsApp confirme l'horaire et le point d'embarquement.",
-          "Les tarifs affichés peuvent évoluer selon la saison, la durée de la balade et la formule choisie.",
-          "Merci d'arriver en avance pour l'accueil et les consignes de sécurité avant le départ."
+        f1Title: "Boucheteur Tourisme Maritime",
+        f1Desc: "Présentation de sorties côtières de jour et services d'accueil autour d'Aïn El Turk, Cap Falcon et Oran.",
+        f2Title: "Rubriques",
+        f2Items: ["Sorties en mer", "Packs côtiers", "Services & accueil", "Conditions de sortie"],
+        f3Title: "Contact & Réservation",
+        f3Items: ["Région : Aïn El Turk / Cap Falcon, Oran", "Canal : WhatsApp direct", "Horaires : De jour uniquement"],
+        f4Bottom: "Boucheteur Tourisme Maritime — Oran, Algérie • Déployable sur GitHub Pages."
+      },
+      ar: {
+        dir: "rtl",
+        topbar: "⚓ بوشطر للسياحة البحرية — رحلات ساحلية نهارية في وهران (عين الترك / رأس فالكون) • حجز واتساب",
+        logo: "⚓ بوشطر للسياحة البحرية",
+        nav: { trips: "رحلات البحر", packages: "الباقات", services: "الخدمات", rules: "الضوابط" },
+        heroTitle: "تجربتك البحرية والساحلية في وهران",
+        heroSub: "رحلات نزهة بحرية نهارية، باقات عائلية، وتنسيق استقبال في محيط عين الترك ورأس فالكون مع حجز مباشر عبر واتساب.",
+        tabTrips: "رحلات البحر",
+        tabPackages: "الباقات",
+        tabServices: "الخدمات",
+        headTrips: "رحلات بحرية متاحة للحجز",
+        headPackages: "باقات النزهة والعروض الساحلية",
+        headServices: "خدمات التنسيق والاستقبال في وهران",
+        headRules: "لماذا الحجز مع بوشطر للسياحة البحرية",
+        seeRules: "عرض الضوابط ←",
+        promo: "عرض خاص",
+        reserve: "احجز الآن",
+        features: [
+          { title: "إبحار نهاري فقط", desc: "تُبرمج الرحلات في النهار فقط وضمن الحدود الملاحية المسموح بها من ميناء القيد." },
+          { title: "السلامة وحالة البحر", desc: "تخضع كل رحلة لحالة البحر والرياح؛ وقد يتم التأجيل أو التعديل حفاظًا على سلامة الركاب." },
+          { title: "حجز سريع عبر واتساب", desc: "تأكيد مباشر للموعد ونقطة الانطلاق والتعليمات عبر واتساب قبل الرحلة." },
+          { title: "تنظيم واضح", desc: "مقاعد محدودة وتعليمات سلامة واضحة لرحلة مريحة ومنظمة للعائلات والمجموعات." }
         ],
-        footer: "Boucheteur Tourisme Maritime — Oran, Côte Ouest • Vitrine déployable sur GitHub Pages."
+        f1Title: "بوشطر للسياحة البحرية",
+        f1Desc: "منصة عرض رحلات ساحلية نهارية وخدمات تنسيق في محيط عين الترك، رأس فالكون، ووهران.",
+        f2Title: "الأقسام",
+        f2Items: ["رحلات بحرية", "الباقات الساحلية", "الخدمات والتنسيق", "ضوابط التشغيل"],
+        f3Title: "التواصل والحجز",
+        f3Items: ["الموقع: عين الترك / رأس فالكون، وهران", "الحجز: واتساب مباشر", "التوقيت: النهار فقط"],
+        f4Bottom: "بوشطر للسياحة البحرية — وهران، الجزائر • قابل للنشر على GitHub Pages."
+      },
+      en: {
+        dir: "ltr",
+        topbar: "⚓ Boucheteur Tourisme Maritime — Daytime coastal trips in Oran (Aïn El Turk / Cap Falcon) • WhatsApp Booking",
+        logo: "⚓ BOUCHETEUR TOURISME MARITIME",
+        nav: { trips: "SEA TRIPS", packages: "PACKAGES", services: "SERVICES", rules: "TERMS" },
+        heroTitle: "YOUR SEA & COAST EXPERIENCE IN ORAN",
+        heroSub: "Daytime coastal boat rides, family packs, and hosting coordination around Aïn El Turk and Cap Falcon with direct WhatsApp booking.",
+        tabTrips: "SEA TRIPS",
+        tabPackages: "PACKAGES",
+        tabServices: "SERVICES",
+        headTrips: "Sea trips available for booking",
+        headPackages: "Coastal ride packs & formulas",
+        headServices: "Hosting & coordination services in Oran",
+        headRules: "Why book with Boucheteur Tourisme Maritime",
+        seeRules: "VIEW TERMS →",
+        promo: "PROMO",
+        reserve: "BOOK NOW",
+        features: [
+          { title: "Daytime operation", desc: "Trips run during daytime only within permitted limits from the home port." },
+          { title: "Safety & sea state", desc: "Departures depend on sea conditions and wind; rescheduling may apply for safety." },
+          { title: "Direct WhatsApp booking", desc: "Fast booking and confirmation via WhatsApp with clear meeting details." },
+          { title: "Structured experience", desc: "Limited spots, clear safety instructions, and organized comfort for families and groups." }
+        ],
+        f1Title: "Boucheteur Tourisme Maritime",
+        f1Desc: "Daytime coastal boat trips and coordination services around Aïn El Turk, Cap Falcon, and Oran.",
+        f2Title: "Sections",
+        f2Items: ["Sea trips", "Coastal packs", "Services", "Operating terms"],
+        f3Title: "Contact & Booking",
+        f3Items: ["Area: Aïn El Turk / Cap Falcon, Oran", "Booking: Direct WhatsApp", "Hours: Daytime only"],
+        f4Bottom: "Boucheteur Tourisme Maritime — Oran, Algeria • Deployable on GitHub Pages."
       }
     };
 
-    const state = {
-      lang: "ar",
-      currency: "DZD",
-      category: "all"
-    };
+    const state = { lang: "fr", currency: "EUR" };
 
-    function formatPrice(dzd) {
+    function fmtPrice(dzd) {
       if (state.currency === "EUR") {
         return `${Math.round(dzd / CONFIG.eurRate)} €`;
       }
-      return `${dzd.toLocaleString("fr-DZ")} د.ج`;
+      return `${dzd.toLocaleString("fr-DZ")} DZD`;
     }
 
-    function buildWhatsappUrl(offer) {
-      const title = state.lang === "ar" ? offer.titleAr : offer.titleFr;
+    function waUrl(title) {
       const msg = state.lang === "ar"
-        ? `السلام عليكم، أرغب في الاستفسار والحجز مع بوشطر للسياحة البحرية بخصوص: ${title}`
-        : `Bonjour, je souhaite réserver auprès de Boucheteur Tourisme Maritime pour : ${title}`;
+        ? `السلام عليكم، أرغب في الحجز مع بوشطر للسياحة البحرية بخصوص: ${title}`
+        : state.lang === "en"
+          ? `Hello, I would like to book with Boucheteur Tourisme Maritime: ${title}`
+          : `Bonjour, je souhaite réserver auprès de Boucheteur Tourisme Maritime : ${title}`;
       return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
     }
 
-    function render() {
-      const t = TEXTS[state.lang];
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = t.dir;
-      document.title = t.title;
-
-      document.getElementById("brand-name").textContent = state.lang === "ar" ? CONFIG.brandAr : CONFIG.brandFr;
-      document.getElementById("nav-offers").textContent = t.navOffers;
-      document.getElementById("nav-gallery").textContent = t.navGallery;
-      document.getElementById("nav-rules").textContent = t.navRules;
-      document.getElementById("hero-tag").textContent = t.heroTag;
-      document.getElementById("hero-title").textContent = t.heroTitle;
-      document.getElementById("hero-sub").textContent = t.heroSub;
-      document.getElementById("hero-cta-offers").textContent = t.ctaOffers;
-      document.getElementById("hero-cta-gallery").textContent = t.ctaGallery;
-      document.getElementById("offers-heading").textContent = t.offersHeading;
-      document.getElementById("gallery-heading").textContent = t.galleryHeading;
-      document.getElementById("rules-title").textContent = t.rulesTitle;
-      document.getElementById("faq-title").textContent = t.faqTitle;
-      document.getElementById("footer-text").textContent = t.footer;
-
-      const filtersEl = document.getElementById("filters");
-      filtersEl.innerHTML = "";
-      Object.entries(t.filters).forEach(([key, label]) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "filter-btn" + (state.category === key ? " active" : "");
-        btn.textContent = label;
-        btn.addEventListener("click", () => {
-          state.category = key;
-          render();
-        });
-        filtersEl.appendChild(btn);
-      });
-
-      const gridEl = document.getElementById("offers-grid");
-      gridEl.innerHTML = "";
-      OFFERS.filter((item) => state.category === "all" || item.category === state.category).forEach((offer) => {
+    function renderGrid(containerId, items, t) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      items.forEach((item) => {
+        const title = item.title[state.lang] || item.title.fr;
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "offer-card";
         card.innerHTML = `
-          <img class="card-img" src="${offer.image}" alt="${state.lang === "ar" ? offer.titleAr : offer.titleFr}" loading="lazy" />
-          <div class="card-body">
+          <img class="offer-thumb" src="${item.image}" alt="${title}" loading="lazy" />
+          <div class="offer-body">
             <div>
-              <span class="badge">${state.lang === "ar" ? offer.badgeAr : offer.badgeFr}</span>
-              <h3 class="card-title">${state.lang === "ar" ? offer.titleAr : offer.titleFr}</h3>
-              <div class="card-meta">${state.lang === "ar" ? offer.metaAr : offer.metaFr}</div>
-              <p class="card-desc">${state.lang === "ar" ? offer.descAr : offer.descFr}</p>
+              <span class="offer-tag">${item.tag[state.lang]}</span>
+              <h3 class="offer-title">${title}</h3>
+              <div class="offer-meta">${item.meta[state.lang]}</div>
             </div>
             <div>
-              <div class="price-box">
-                <span class="price">${formatPrice(offer.priceDzd)}</span>
-                <span class="unit"> / ${state.lang === "ar" ? offer.unitAr : offer.unitFr}</span>
+              <div class="price-row">
+                <span class="price-current">${fmtPrice(item.priceDzd)}</span>
+                <span class="price-old">${fmtPrice(item.oldPriceDzd)}</span>
+                <span class="promo-pill">${t.promo}</span>
+                <span class="offer-meta" style="margin:0">${item.unit[state.lang]}</span>
               </div>
-              <a class="btn-book" href="${buildWhatsappUrl(offer)}" target="_blank" rel="noopener noreferrer">${t.bookBtn}</a>
+              <a class="btn-reserve" href="${waUrl(title)}" target="_blank" rel="noopener noreferrer">${t.reserve}</a>
             </div>
           </div>
         `;
-        gridEl.appendChild(card);
+        el.appendChild(card);
+      });
+    }
+
+    function render() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("topbar-text").textContent = t.topbar;
+      document.getElementById("brand-logo").textContent = t.logo;
+      document.querySelectorAll("#main-nav a").forEach((a) => {
+        const key = a.getAttribute("data-nav");
+        if (t.nav[key]) a.textContent = t.nav[key];
       });
 
-      const galleryEl = document.getElementById("gallery-grid");
-      galleryEl.innerHTML = "";
-      GALLERY.forEach((g) => {
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("tab-trips").textContent = t.tabTrips;
+      document.getElementById("tab-packages").textContent = t.tabPackages;
+      document.getElementById("tab-services").textContent = t.tabServices;
+
+      document.getElementById("head-trips").textContent = t.headTrips;
+      document.getElementById("head-packages").textContent = t.headPackages;
+      document.getElementById("head-services").textContent = t.headServices;
+      document.getElementById("head-rules").textContent = t.headRules;
+
+      document.getElementById("see-rules-1").textContent = t.seeRules;
+      document.getElementById("see-rules-2").textContent = t.seeRules;
+      document.getElementById("see-rules-3").textContent = t.seeRules;
+
+      renderGrid("grid-trips", DATA.trips, t);
+      renderGrid("grid-packages", DATA.packages, t);
+      renderGrid("grid-services", DATA.services, t);
+
+      const featEl = document.getElementById("features-grid");
+      featEl.innerHTML = "";
+      t.features.forEach((f) => {
         const box = document.createElement("div");
-        box.className = "gallery-item";
-        box.innerHTML = `
-          <img src="${g.image}" alt="${state.lang === "ar" ? g.capAr : g.capFr}" loading="lazy" />
-          <div class="gallery-caption">${state.lang === "ar" ? g.capAr : g.capFr}</div>
-        `;
-        galleryEl.appendChild(box);
+        box.className = "feature-box";
+        box.innerHTML = `<h3>${f.title}</h3><p>${f.desc}</p>`;
+        featEl.appendChild(box);
       });
 
-      const rulesUl = document.getElementById("rules-list");
-      rulesUl.innerHTML = "";
-      t.rules.forEach((line) => {
-        const li = document.createElement("li");
-        li.textContent = line;
-        rulesUl.appendChild(li);
-      });
+      document.getElementById("f-col1-title").textContent = t.f1Title;
+      document.getElementById("f-col1-desc").textContent = t.f1Desc;
+      document.getElementById("f-col2-title").textContent = t.f2Title;
+      document.getElementById("f-col3-title").textContent = t.f3Title;
+      document.getElementById("footer-bottom").textContent = t.f4Bottom;
 
-      const faqUl = document.getElementById("faq-list");
-      faqUl.innerHTML = "";
-      t.faq.forEach((line) => {
-        const li = document.createElement("li");
-        li.textContent = line;
-        faqUl.appendChild(li);
-      });
+      const c2 = document.getElementById("f-col2-list");
+      c2.innerHTML = t.f2Items.map((x) => `<li>${x}</li>`).join("");
+
+      const c3 = document.getElementById("f-col3-list");
+      c3.innerHTML = t.f3Items.map((x) => `<li>${x}</li>`).join("");
     }
 
     document.getElementById("lang-select").addEventListener("change", (e) => {
