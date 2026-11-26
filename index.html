@@ -13,7 +13,6 @@
       --ocean: #056da3;
       --ocean-deep: #034366;
       --sand: #e6f4fb;
-      --gold: #d49b27;
       --border: #cfe4f1;
       --wa: #0e7c58;
     }
@@ -98,7 +97,7 @@
     }
 
     .hero {
-      min-height: 500px;
+      min-height: 510px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -106,8 +105,8 @@
       color: #ffffff;
       padding: 70px 20px;
       background:
-        linear-gradient(180deg, rgba(3, 52, 82, 0.68), rgba(5, 109, 163, 0.72)),
-        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85") center/cover no-repeat;
+        linear-gradient(180deg, rgba(3, 52, 82, 0.62), rgba(5, 109, 163, 0.70)),
+        url("Screenshot 2026-11-27 001428.jpg") center/cover no-repeat;
     }
 
     .hero-box {
@@ -272,7 +271,7 @@
 
     .card-img {
       width: 100%;
-      height: 185px;
+      height: 195px;
       object-fit: cover;
       display: block;
       background: var(--sand);
@@ -356,7 +355,7 @@
 
     .gallery-card {
       position: relative;
-      height: 225px;
+      height: 235px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -368,6 +367,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.04);
     }
 
     .gallery-label {
@@ -398,7 +402,7 @@
       <nav class="nav-links">
         <a href="#boat-section" id="nav-boat">القارب والمزايا</a>
         <a href="#offers-section" id="nav-offers">الحجز الفردي والجماعي</a>
-        <a href="#oran-gallery" id="nav-oran">جمال وهران والساحل</a>
+        <a href="#oran-gallery" id="nav-oran">صور الرحلات والساحل</a>
       </nav>
       <div class="controls">
         <select id="lang-select" aria-label="Language">
@@ -422,7 +426,7 @@
       </p>
       <div class="hero-btns">
         <a href="#offers-section" class="btn-primary" id="hero-cta-book">احجز رحلتك الآن</a>
-        <a href="#oran-gallery" class="btn-ghost" id="hero-cta-oran">اكتشف وهران والساحل</a>
+        <a href="#oran-gallery" class="btn-ghost" id="hero-cta-oran">شاهد صور الساحل</a>
       </div>
     </div>
   </section>
@@ -430,12 +434,7 @@
   <main class="container">
     <section id="boat-section" class="boat-showcase">
       <div class="boat-img-wrap">
-        <!-- احفظ صورة القارب المرسلة في مجلد images/boat-670.jpg داخل مستودع GitHub -->
-        <img
-          src="images/boat-670.jpg"
-          onerror="this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=85'"
-          alt="قارب النزهة 6.70 متر — بوشطر للسياحة البحرية"
-        />
+        <img src="boat-670.jpg" alt="قارب النزهة 6.70 متر — بوشطر للسياحة البحرية" />
       </div>
       <div class="boat-details">
         <h3 id="boat-title">قارب نزهة عصري بطول 6.70 متر — راحة وأناقة في البحر</h3>
@@ -459,7 +458,7 @@
 
     <section id="oran-gallery" style="margin-top: 46px;">
       <div class="sec-head">
-        <h2 id="oran-heading">وهران ووجهات الساحل الغربي وعين تموشنت</h2>
+        <h2 id="oran-heading">صور حقيقية من رحلاتنا وسواحل وهران وعين تموشنت</h2>
       </div>
       <div class="gallery-grid" id="oran-grid"></div>
     </section>
@@ -473,7 +472,7 @@
     const CONFIG = {
       brandAr: "⚓ بوشطر للسياحة البحرية",
       brandFr: "⚓ Boucheteur Tourisme Maritime",
-      whatsapp: "213658900112", // استبدله برقم واتساب الخاص بالمشروع بالصيغة الدولية
+      whatsapp: "213658900112",
       eurRate: 250
     };
 
@@ -499,13 +498,13 @@
     const OFFERS = [
       {
         category: "individual",
-        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+        image: "Screenshot 2026-11-27 001451.jpg",
         badgeAr: "حجز فردي • أماكن محدودة",
         badgeFr: "Place individuelle • Places limitées",
         titleAr: "تذكرة فردية — نزهة ساحل غرب وهران",
         titleFr: "Place individuelle — Balade côte ouest Oran",
-        metaAr: "🌊 عين الترك / الكورنيش الغربي • 💺 مقعد مريح",
-        metaFr: "🌊 Aïn El Turk / Côte Ouest • 💺 Siège confort",
+        metaAr: "🌊 الخلجان الصخرية وغرب وهران • 💺 مقعد مريح",
+        metaFr: "🌊 Criques rocheuses & Ouest Oran • 💺 Siège confort",
         descAr: "احجز مكانك الفردي واستمتع بأجواء البحر والمناظر الساحلية على متن قارب مجهّز بالكامل.",
         descFr: "Réservez votre place individuelle et profitez de la mer à bord d'un bateau tout équipé.",
         priceDzd: 4500,
@@ -514,11 +513,11 @@
       },
       {
         category: "individual",
-        image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
+        image: "Screenshot 2026-11-27 001651.jpg",
         badgeAr: "حجز فردي • جولة بحرية",
         badgeFr: "Place individuelle • Sortie mer",
-        titleAr: "تذكرة فردية — إبحار نحو عين تموشنت",
-        titleFr: "Place individuelle — Cap vers Aïn Témouchent",
+        titleAr: "تذكرة فردية — إبحار نحو عين تموشنت والجزر",
+        titleFr: "Place individuelle — Cap vers Aïn Témouchent & îles",
         metaAr: "🌊 الساحل الغربي إلى عين تموشنت",
         metaFr: "🌊 Côte ouest vers Aïn Témouchent",
         descAr: "تجربة بحرية ممتعة للفرد بين زرقة المتوسط والخلجان الساحلية الخلابة.",
@@ -529,7 +528,7 @@
       },
       {
         category: "group",
-        image: "https://images.unsplash.com/photo-1528154291023-a6525fabe5b4?auto=format&fit=crop&w=900&q=80",
+        image: "Screenshot 2026-11-27 001722.jpg",
         badgeAr: "حجز جماعي • رحلة سياحية",
         badgeFr: "Réservation groupe • Sortie touristique",
         titleAr: "رحلة سياحية جماعية من عين تموشنت إلى غرب وهران",
@@ -544,13 +543,13 @@
       },
       {
         category: "parties",
-        image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=900&q=80",
+        image: "Screenshot 2026-11-27 001543.jpg",
         badgeAr: "حفلات ومناسبات خاصة",
         badgeFr: "Fêtes & événements privés",
         titleAr: "إقامة حفلات ومناسبات خاصة على متن القارب",
         titleFr: "Organisation fêtes & événements à bord",
-        metaAr: "🎉 أعياد ميلاد وتجمعات • 💺 حتى 11 مقعدًا",
-        metaFr: "🎉 Anniversaires & réunions • 💺 11 places",
+        metaAr: "🎉 أعياد ميلاد وجلسات بحرية • 💺 حتى 11 مقعدًا",
+        metaFr: "🎉 Anniversaires & moments en mer • 💺 11 places",
         descAr: "اجعل مناسبتك أو احتفالك مميزًا في عرض البحر بأجواء راقية ومقاعد جلدية مريحة وأرضية خشبية أنيقة.",
         descFr: "Célébrez vos moments spéciaux en mer dans un cadre élégant avec sièges cuir et pont EVA.",
         priceDzd: 38000,
@@ -561,24 +560,54 @@
 
     const ORAN_SCENES = [
       {
-        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
-        capAr: "وهران — زرقة الكورنيش والساحل الغربي",
-        capFr: "Oran — Bleu de la côte ouest"
+        image: "Screenshot 2026-11-26 224955.jpg",
+        capAr: "Screenshot 2026-11-26 224955.jpg",
+        capFr: "Screenshot 2026-11-26 224955.jpg"
       },
       {
-        image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
-        capAr: "عين الترك ورأس فالكون — خلجان ومياه صافية",
-        capFr: "Aïn El Turk & Cap Falcon — Criques & eaux claires"
+        image: "Screenshot 2026-11-27 001428.jpg",
+        capAr: "Screenshot 2026-11-27 001428.jpg",
+        capFr: "Screenshot 2026-11-27 001428.jpg"
       },
       {
-        image: "https://images.unsplash.com/photo-1476673160081-cf065607f449?auto=format&fit=crop&w=900&q=80",
-        capAr: "المسار البحري نحو سواحل عين تموشنت",
-        capFr: "Cap côtier vers les côtes d'Aïn Témouchent"
+        image: "Screenshot 2026-11-27 001451.jpg",
+        capAr: "Screenshot 2026-11-27 001451.jpg",
+        capFr: "Screenshot 2026-11-27 001451.jpg"
       },
       {
-        image: "https://images.unsplash.com/photo-1500514966906-fe245eea9344?auto=format&fit=crop&w=900&q=80",
-        capAr: "أجواء بحرية سياحية واستجمام على المتوسط",
-        capFr: "Ambiance balnéaire & détente méditerranéenne"
+        image: "Screenshot 2026-11-27 001519.jpg",
+        capAr: "Screenshot 2026-11-27 001519.jpg",
+        capFr: "Screenshot 2026-11-27 001519.jpg"
+      },
+      {
+        image: "Screenshot 2026-11-27 001543.jpg",
+        capAr: "Screenshot 2026-11-27 001543.jpg",
+        capFr: "Screenshot 2026-11-27 001543.jpg"
+      },
+      {
+        image: "Screenshot 2026-11-27 001601.jpg",
+        capAr: "Screenshot 2026-11-27 001601.jpg",
+        capFr: "Screenshot 2026-11-27 001601.jpg"
+      },
+      {
+        image: "Screenshot 2026-11-27 001625.jpg",
+        capAr: "Screenshot 2026-11-27 001625.jpg",
+        capFr: "Screenshot 2026-11-27 001625.jpg"
+      },
+      {
+        image: "Screenshot 2026-11-27 001651.jpg",
+        capAr: "Screenshot 2026-11-27 001651.jpg",
+        capFr: "Screenshot 2026-11-27 001651.jpg"
+      },
+      {
+        image: "Screenshot 2026-11-27 001722.jpg",
+        capAr: "Screenshot 2026-11-27 001722.jpg",
+        capFr: "Screenshot 2026-11-27 001722.jpg"
+      },
+      {
+        image: "Screenshot 2026-11-27 001750.jpg",
+        capAr: "Screenshot 2026-11-27 001750.jpg",
+        capFr: "Screenshot 2026-11-27 001750.jpg"
       }
     ];
 
@@ -587,17 +616,17 @@
         dir: "rtl",
         navBoat: "القارب والمزايا",
         navOffers: "الحجز الفردي والجماعي",
-        navOran: "جمال وهران والساحل",
+        navOran: "صور الرحلات والساحل",
         heroPill: "من عين تموشنت إلى غرب الشريط الساحلي الوهراني",
         heroTitle: "رحلات بحرية وحفلات على متن قارب النزهة",
         heroSub: "احجز مكانك الفردي أو نظّم رحلة جماعية وحفلة بحرية مميزة بين سواحل عين تموشنت وغرب وهران، على متن قارب مريح بطول 6.70 متر و11 مقعدًا فاخرًا.",
         ctaBook: "احجز رحلتك الآن",
-        ctaOran: "اكتشف وهران والساحل",
+        ctaOran: "شاهد صور الساحل",
         boatTitle: "قارب نزهة عصري بطول 6.70 متر — راحة وأناقة في البحر",
         boatDesc: "مصمم للنزهات السياحية والحفلات الخاصة والرحلات البحرية الممتعة على طول المسار الممتد من عين تموشنت نحو غرب وهران، بلمسات فاخرة تمنحك وضيوفك تجربة بحرية لا تُنسى.",
         boatWa: "تواصل واحجز عبر واتساب",
         offersHeading: "عروض الحجز الفردي والرحلات الجماعية والحفلات",
-        oranHeading: "وهران ووجهات الساحل الغربي وعين تموشنت",
+        oranHeading: "صور السكرين شوت الأصلية من رحلاتنا وسواحل وهران وعين تموشنت",
         filters: {
           all: "الكل",
           individual: "حجز فردي",
@@ -611,17 +640,17 @@
         dir: "ltr",
         navBoat: "Le Bateau",
         navOffers: "Individuel & Groupe",
-        navOran: "Oran & Littoral",
+        navOran: "Galerie Mer & Côte",
         heroPill: "D'Aïn Témouchent à la côte ouest d'Oran",
         heroTitle: "Sorties en mer & fêtes à bord de notre bateau",
         heroSub: "Réservez votre place individuelle ou organisez une sortie collective et une fête privée entre Aïn Témouchent et l'ouest d'Oran, à bord d'un bateau de 6,70 m et 11 places.",
         ctaBook: "Réserver maintenant",
-        ctaOran: "Découvrir Oran & la côte",
+        ctaOran: "Voir les photos",
         boatTitle: "Bateau de plaisance 6,70 m — Confort et élégance en mer",
         boatDesc: "Pensé pour les balades touristiques, fêtes privées et sorties collectives entre Aïn Témouchent et l'ouest d'Oran, avec finitions soignées pour une expérience mémorable.",
         boatWa: "Contacter et réserver sur WhatsApp",
         offersHeading: "Offres individuelles, sorties collectives et fêtes",
-        oranHeading: "Oran, côte ouest et littoral d'Aïn Témouchent",
+        oranHeading: "Captures originales de nos sorties entre Oran et Aïn Témouchent",
         filters: {
           all: "Tout",
           individual: "Place individuelle",
