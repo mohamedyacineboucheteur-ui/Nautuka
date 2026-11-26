@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سفير البحر — رحلات بحرية وخدمات في وهران</title>
+  <style>
+    :root {
+      --bg: #f3f8fc;
+      --card: #ffffff;
+      --ink: #0c263e;
+      --muted: #52697d;
+      --primary: #0a6ea5;
+      --primary-dark: #074b73;
+      --accent: #e4f2fa;
+      --border: #d9e6f0;
+      --success: #0e7a53;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 14px 20px;
+    }
+
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .nav-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    select,
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover,
+    select:hover {
+      border-color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 56px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 740px;
+      margin: 0 auto 22px;
+      opacity: 0.95;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(12, 38, 62, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .card-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .price-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .unit {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .btn-book {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--success);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-book:hover {
+      opacity: 0.92;
+    }
+
+    .info-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .info-box h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .info-box ul {
+      padding-inline-start: 20px;
+      color: var(--muted);
+    }
+
+    .info-box li {
+      margin-bottom: 7px;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand" id="brand-name">سفير البحر — وهران</div>
+      <div class="nav-controls">
+        <select id="lang-select" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="fr">Français</option>
+        </select>
+        <select id="curr-select" aria-label="Currency">
+          <option value="DZD">DZD (د.ج)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 id="hero-title">رحلات بحرية وخدمات منظمة في وهران</h1>
+    <p id="hero-sub">
+      باقات نزهة ساحلية نهارية، مواعيد واضحة، وحجز مباشر عبر واتساب في محيط عين الترك / رأس فالكون وفق ضوابط السلامة وحالة البحر.
+    </p>
+    <div class="hero-actions">
+      <a href="#offers" class="btn-light" id="hero-cta-offers">تصفح العروض</a>
+      <a href="#rules" class="btn-outline" id="hero-cta-rules">شروط التشغيل والحجز</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-head" id="offers">
+      <h2 id="offers-heading">العروض والباقات المتاحة</h2>
+      <div class="filters" id="filters"></div>
+    </div>
+
+    <div class="grid" id="offers-grid"></div>
+
+    <section class="info-grid" id="rules">
+      <div class="info-box">
+        <h3 id="rules-title">ضوابط الرحلات والتشغيل</h3>
+        <ul id="rules-list"></ul>
+      </div>
+      <div class="info-box">
+        <h3 id="faq-title">ملاحظات مهمة قبل الحجز</h3>
+        <ul id="faq-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-text">
+    سفير البحر (Safir El Bahr) — واجهة عرض وحجز قابلة للنشر على GitHub Pages.
+  </footer>
+
+  <script>
+    const CONFIG = {
+      brandAr: "سفير البحر — وهران",
+      brandFr: "Safir El Bahr — Oran",
+      whatsapp: "213658900112", // غيّر الرقم إلى رقم واتساب الخاص بالمشروع بالصيغة الدولية
+      eurRate: 250 // سعر تحويل تقريبي للعرض باليورو
+    };
+
+    const OFFERS = [
+      {
+        category: "trips",
+        badgeAr: "نزهة قصيرة • نهارية",
+        badgeFr: "Balade courte • De jour",
+        titleAr: "جولة ساحلية رأس فالكون (قارب نزهة)",
+        titleFr: "Balade côtière Cap Falcon (Bateau)",
+        metaAr: "📍 عين الترك / رأس فالكون • ⏱️ ~45–60 دقيقة",
+        metaFr: "📍 Aïn El Turk / Cap Falcon • ⏱️ ~45–60 min",
+        descAr: "جولة بحرية نهارية مريحة ضمن الحدود الملاحية المسموح بها من ميناء القيد مع تجهيزات السلامة.",
+        descFr: "Sortie diurne confortable dans la limite autorisée depuis le port d'attache avec équipements de sécurité.",
+        priceDzd: 18000,
+        unitAr: "للرحلة",
+        unitFr: "par sortie"
+      },
+      {
+        category: "trips",
+        badgeAr: "رحلة متوسطة • نهارية",
+        badgeFr: "Sortie moyenne • De jour",
+        titleAr: "جولة الساحل الغربي واستراحة بحرية",
+        titleFr: "Côte ouest & pause détente en mer",
+        metaAr: "📍 محيط عين الترك • ⏱️ ~1.5–2 ساعة",
+        metaFr: "📍 Environs d'Aïn El Turk • ⏱️ ~1h30–2h",
+        descAr: "مسار ساحلي نهارًا فقط يراعي حالة البحر مع وقت للراحة والتصوير والعودة الآمنة قبل نهاية النهار.",
+        descFr: "Itinéraire côtier de jour uniquement selon l'état de la mer avec pause photo et retour sécurisé.",
+        priceDzd: 28000,
+        unitAr: "للرحلة",
+        unitFr: "par sortie"
+      },
+      {
+        category: "packages",
+        badgeAr: "باقة عائلية • حجز مسبق",
+        badgeFr: "Pack familial • Réservation",
+        titleAr: "باقة نزهة عائلية أو لمجموعة صغيرة",
+        titleFr: "Pack familial ou petit groupe",
+        metaAr: "📍 عين الترك • 👥 مقاعد محدودة",
+        metaFr: "📍 Aïn El Turk • 👥 Places limitées",
+        descAr: "برمجة منظمة للعائلات والمجموعات الصغيرة في إطار احترام الضوابط وسعة القارب المحددة.",
+        descFr: "Organisation adaptée aux familles et petits groupes dans le respect des règles et de la capacité.",
+        priceDzd: 35000,
+        unitAr: "للباقة",
+        unitFr: "par pack"
+      },
+      {
+        category: "services",
+        badgeAr: "تنسيق ومرافقة",
+        badgeFr: "Coordination & accueil",
+        titleAr: "تنظيم زيارة وبرنامج رحلة في وهران",
+        titleFr: "Organisation sortie & accueil Oran",
+        metaAr: "📍 وهران / عين الترك • 💬 تأكيد مسبق",
+        metaFr: "📍 Oran / Aïn El Turk • 💬 Confirmation préalable",
+        descAr: "مساعدة الزوار والمصطافين على تنسيق المواعيد وتعليمات الوصول ونقطة الانطلاق قبل الرحلة.",
+        descFr: "Aide aux visiteurs pour coordonner les horaires, l'accès et le point de départ avant la sortie.",
+        priceDzd: 12000,
+        unitAr: "للخدمة",
+        unitFr: "par prestation"
+      }
+    ];
+
+    const TEXTS = {
+      ar: {
+        dir: "rtl",
+        title: "سفير البحر — رحلات بحرية وخدمات في وهران",
+        heroTitle: "رحلات بحرية وخدمات منظمة في وهران",
+        heroSub: "باقات نزهة ساحلية نهارية، مواعيد واضحة، وحجز مباشر عبر واتساب في محيط عين الترك / رأس فالكون وفق ضوابط السلامة وحالة البحر.",
+        ctaOffers: "تصفح العروض",
+        ctaRules: "شروط التشغيل والحجز",
+        offersHeading: "العروض والباقات المتاحة",
+        filters: {
+          all: "الكل",
+          trips: "رحلات بحرية",
+          packages: "باقات",
+          services: "تنسيق وخدمات"
+        },
+        bookBtn: "احجز عبر واتساب",
+        rulesTitle: "ضوابط الرحلات والتشغيل",
+        rules: [
+          "تُبرمج الرحلات البحرية في النهار فقط وضمن الحدود الملاحية المسموح بها من ميناء القيد.",
+          "تخضع جميع الخرجات لحالة البحر والرياح والرؤية؛ وقد يتم التأجيل أو التعديل حفاظًا على السلامة.",
+          "ارتداء سترات النجاة والالتزام بتعليمات القيادة والسلامة شرط أساسي لكل راكب."
+        ],
+        faqTitle: "ملاحظات مهمة قبل الحجز",
+        faq: [
+          "الأماكن محدودة ويُفضّل الحجز المسبق عبر واتساب لتأكيد التوقيت ونقطة الانطلاق.",
+          "الأسعار المعروضة قابلة للتحديث حسب الموسم، ومدة الجولة، وطبيعة الباقة المتفق عليها.",
+          "يُرجى الوصول قبل موعد الانطلاق بوقت كافٍ لاستكمال إجراءات الصعود والسلامة."
+        ],
+        footer: "سفير البحر (Safir El Bahr) — واجهة عرض وحجز قابلة للنشر على GitHub Pages."
+      },
+      fr: {
+        dir: "ltr",
+        title: "Safir El Bahr — Sorties mer et services à Oran",
+        heroTitle: "Sorties en mer et services organisés à Oran",
+        heroSub: "Packs de balade côtière de jour, horaires clairs et réservation directe via WhatsApp autour d'Aïn El Turk / Cap Falcon selon la météo et la sécurité.",
+        ctaOffers: "Voir les offres",
+        ctaRules: "Conditions de sortie",
+        offersHeading: "Offres et formules disponibles",
+        filters: {
+          all: "Tout",
+          trips: "Sorties mer",
+          packages: "Packs",
+          services: "Coordination"
+        },
+        bookBtn: "Réserver sur WhatsApp",
+        rulesTitle: "Conditions d'exploitation",
+        rules: [
+          "Les sorties en mer s'effectuent de jour uniquement dans les limites autorisées depuis le port d'attache.",
+          "Chaque départ dépend de l'état de la mer, du vent et de la sécurité ; un report reste possible.",
+          "Le port du gilet de sauvetage et le respect des consignes à bord sont obligatoires."
+        ],
+        faqTitle: "Informations avant réservation",
+        faq: [
+          "Les places sont limitées : la réservation préalable sur WhatsApp confirme l'horaire et le point d'embarquement.",
+          "Les tarifs affichés peuvent évoluer selon la saison, la durée de la balade et la formule choisie.",
+          "Merci d'arriver en avance pour l'accueil et les consignes de sécurité avant le départ."
+        ],
+        footer: "Safir El Bahr — Vitrine de présentation et réservation déployable sur GitHub Pages."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      currency: "DZD",
+      category: "all"
+    };
+
+    function formatPrice(dzd) {
+      if (state.currency === "EUR") {
+        const eur = Math.round(dzd / CONFIG.eurRate);
+        return `${eur} €`;
+      }
+      return `${dzd.toLocaleString("fr-DZ")} د.ج`;
+    }
+
+    function buildWhatsappUrl(offer) {
+      const title = state.lang === "ar" ? offer.titleAr : offer.titleFr;
+      const msg = state.lang === "ar"
+        ? `السلام عليكم، أرغب في الاستفسار والحجز بخصوص: ${title}`
+        : `Bonjour, je souhaite réserver ou demander des informations pour : ${title}`;
+      return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function render() {
+      const t = TEXTS[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+
+      document.getElementById("brand-name").textContent = state.lang === "ar" ? CONFIG.brandAr : CONFIG.brandFr;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("hero-cta-offers").textContent = t.ctaOffers;
+      document.getElementById("hero-cta-rules").textContent = t.ctaRules;
+      document.getElementById("offers-heading").textContent = t.offersHeading;
+      document.getElementById("rules-title").textContent = t.rulesTitle;
+      document.getElementById("faq-title").textContent = t.faqTitle;
+      document.getElementById("footer-text").textContent = t.footer;
+
+      const filtersEl = document.getElementById("filters");
+      filtersEl.innerHTML = "";
+      Object.entries(t.filters).forEach(([key, label]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (state.category === key ? " active" : "");
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          state.category = key;
+          render();
+        });
+        filtersEl.appendChild(btn);
+      });
+
+      const gridEl = document.getElementById("offers-grid");
+      gridEl.innerHTML = "";
+      const filtered = OFFERS.filter((item) => state.category === "all" || item.category === state.category);
+
+      filtered.forEach((offer) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <span class="badge">${state.lang === "ar" ? offer.badgeAr : offer.badgeFr}</span>
+            <h3 class="card-title">${state.lang === "ar" ? offer.titleAr : offer.titleFr}</h3>
+            <div class="card-meta">${state.lang === "ar" ? offer.metaAr : offer.metaFr}</div>
+            <p class="card-desc">${state.lang === "ar" ? offer.descAr : offer.descFr}</p>
+          </div>
+          <div>
+            <div class="price-box">
+              <span class="price">${formatPrice(offer.priceDzd)}</span>
+              <span class="unit"> / ${state.lang === "ar" ? offer.unitAr : offer.unitFr}</span>
+            </div>
+            <a class="btn-book" href="${buildWhatsappUrl(offer)}" target="_blank" rel="noopener noreferrer">${t.bookBtn}</a>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+
+      const rulesUl = document.getElementById("rules-list");
+      rulesUl.innerHTML = "";
+      t.rules.forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        rulesUl.appendChild(li);
+      });
+
+      const faqUl = document.getElementById("faq-list");
+      faqUl.innerHTML = "";
+      t.faq.forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        faqUl.appendChild(li);
+      });
+    }
+
+    document.getElementById("lang-select").addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      render();
+    });
+
+    document.getElementById("curr-select").addEventListener("change", (e) => {
+      state.currency = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
