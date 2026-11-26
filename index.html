@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سفير البحر — رحلات بحرية وخدمات في وهران</title>
+  <title>بوشطر للسياحة البحرية — رحلات وخدمات في وهران</title>
   <style>
     :root {
-      --bg: #f3f8fc;
+      --bg: #eef6fb;
       --card: #ffffff;
-      --ink: #0c263e;
-      --muted: #52697d;
-      --primary: #0a6ea5;
-      --primary-dark: #074b73;
-      --accent: #e4f2fa;
-      --border: #d9e6f0;
-      --success: #0e7a53;
+      --ink: #0a2540;
+      --muted: #4b657d;
+      --primary: #0672a8;
+      --primary-dark: #044a6e;
+      --sea-light: #dff2fc;
+      --border: #cfe3f0;
+      --success: #0d7a55;
     }
 
     * {
@@ -24,6 +24,10 @@
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--bg);
       color: var(--ink);
@@ -31,16 +35,17 @@
     }
 
     header {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 30;
-      padding: 14px 20px;
+      z-index: 40;
+      padding: 13px 20px;
     }
 
     .nav {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -50,9 +55,29 @@
     }
 
     .brand {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
     }
 
     .nav-controls {
@@ -81,23 +106,45 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #ffffff;
-      padding: 56px 20px;
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      color: #ffffff;
+      padding: 64px 20px;
+      background:
+        linear-gradient(180deg, rgba(4, 58, 88, 0.72), rgba(7, 114, 168, 0.78)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-      margin-bottom: 12px;
+      font-size: clamp(1.7rem, 3.8vw, 2.55rem);
       font-weight: 800;
+      margin-bottom: 12px;
     }
 
     .hero p {
-      max-width: 740px;
-      margin: 0 auto 22px;
-      opacity: 0.95;
-      font-size: 1rem;
+      font-size: 1.02rem;
+      opacity: 0.96;
+      margin-bottom: 24px;
     }
 
     .hero-actions {
@@ -110,28 +157,25 @@
     .btn-light {
       background: #ffffff;
       color: var(--primary-dark);
-      border: none;
-      padding: 11px 18px;
+      padding: 11px 20px;
       border-radius: 10px;
       font-weight: 700;
       text-decoration: none;
-      display: inline-block;
     }
 
     .btn-outline {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 10px 20px;
       border-radius: 10px;
       font-weight: 700;
       text-decoration: none;
-      display: inline-block;
     }
 
     .container {
-      max-width: 1140px;
-      margin: 30px auto;
+      max-width: 1160px;
+      margin: 34px auto;
       padding: 0 20px;
     }
 
@@ -145,7 +189,7 @@
     }
 
     .section-head h2 {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       color: var(--primary-dark);
     }
 
@@ -163,67 +207,82 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 18px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 6px 18px rgba(12, 38, 62, 0.04);
+      box-shadow: 0 8px 22px rgba(10, 37, 64, 0.05);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+      background: var(--sea-light);
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
     }
 
     .badge {
       display: inline-block;
-      background: var(--accent);
+      background: var(--sea-light);
       color: var(--primary-dark);
       font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .card-title {
       font-size: 1.1rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--ink);
     }
 
     .card-meta {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .card-desc {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .price-box {
       border-top: 1px solid var(--border);
-      padding-top: 12px;
+      padding-top: 11px;
       margin-bottom: 12px;
     }
 
     .price {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--primary-dark);
     }
 
     .unit {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      font-weight: 500;
     }
 
     .btn-book {
@@ -235,15 +294,51 @@
       padding: 10px 14px;
       border-radius: 10px;
       font-weight: 700;
-      transition: 0.2s ease;
     }
 
     .btn-book:hover {
       opacity: 0.92;
     }
 
+    .gallery-section {
+      margin-top: 42px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      height: 210px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 10px 12px;
+      background: linear-gradient(transparent, rgba(5, 32, 54, 0.85));
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
     .info-grid {
-      margin-top: 34px;
+      margin-top: 42px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
@@ -252,12 +347,12 @@
     .info-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 20px;
     }
 
     .info-box h3 {
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       color: var(--primary-dark);
       margin-bottom: 12px;
     }
@@ -272,7 +367,7 @@
     }
 
     footer {
-      margin-top: 40px;
+      margin-top: 44px;
       background: var(--card);
       border-top: 1px solid var(--border);
       text-align: center;
@@ -285,7 +380,12 @@
 <body>
   <header>
     <div class="nav">
-      <div class="brand" id="brand-name">سفير البحر — وهران</div>
+      <div class="brand" id="brand-name">⚓ بوشطر للسياحة البحرية</div>
+      <nav class="nav-links">
+        <a href="#offers" id="nav-offers">العروض</a>
+        <a href="#gallery" id="nav-gallery">مشاهد الساحل</a>
+        <a href="#rules" id="nav-rules">الضوابط</a>
+      </nav>
       <div class="nav-controls">
         <select id="lang-select" aria-label="Language">
           <option value="ar">العربية</option>
@@ -300,23 +400,33 @@
   </header>
 
   <section class="hero">
-    <h1 id="hero-title">رحلات بحرية وخدمات منظمة في وهران</h1>
-    <p id="hero-sub">
-      باقات نزهة ساحلية نهارية، مواعيد واضحة، وحجز مباشر عبر واتساب في محيط عين الترك / رأس فالكون وفق ضوابط السلامة وحالة البحر.
-    </p>
-    <div class="hero-actions">
-      <a href="#offers" class="btn-light" id="hero-cta-offers">تصفح العروض</a>
-      <a href="#rules" class="btn-outline" id="hero-cta-rules">شروط التشغيل والحجز</a>
+    <div class="hero-inner">
+      <span class="hero-tag" id="hero-tag">بوشطر للسياحة البحرية • وهران، عين الترك & رأس فالكون</span>
+      <h1 id="hero-title">بوشطر للسياحة البحرية في وهران</h1>
+      <p id="hero-sub">
+        رحلات نزهة بحرية ساحلية نهارية في محيط عين الترك ورأس فالكون بتنظيم واضح وحجز مباشر عبر واتساب وفق حالة البحر والضوابط الملاحية.
+      </p>
+      <div class="hero-actions">
+        <a href="#offers" class="btn-light" id="hero-cta-offers">استعرض الباقات</a>
+        <a href="#gallery" class="btn-outline" id="hero-cta-gallery">شاهد أجواء البحر</a>
+      </div>
     </div>
   </section>
 
   <main class="container">
     <div class="section-head" id="offers">
-      <h2 id="offers-heading">العروض والباقات المتاحة</h2>
+      <h2 id="offers-heading">عروض بوشطر للسياحة البحرية</h2>
       <div class="filters" id="filters"></div>
     </div>
 
     <div class="grid" id="offers-grid"></div>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-head">
+        <h2 id="gallery-heading">أجواء الساحل والرحلات البحرية</h2>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
 
     <section class="info-grid" id="rules">
       <div class="info-box">
@@ -331,34 +441,37 @@
   </main>
 
   <footer id="footer-text">
-    سفير البحر (Safir El Bahr) — واجهة عرض وحجز قابلة للنشر على GitHub Pages.
+    بوشطر للسياحة البحرية — وهران، الساحل الغربي • منصة عرض وحجز على GitHub Pages.
   </footer>
 
   <script>
     const CONFIG = {
-      brandAr: "سفير البحر — وهران",
-      brandFr: "Safir El Bahr — Oran",
-      whatsapp: "213658900112", // غيّر الرقم إلى رقم واتساب الخاص بالمشروع بالصيغة الدولية
-      eurRate: 250 // سعر تحويل تقريبي للعرض باليورو
+      brandAr: "⚓ بوشطر للسياحة البحرية",
+      brandFr: "⚓ Boucheteur Tourisme Maritime",
+      whatsapp: "213658900112", // استبدله برقم واتساب الخاص بالمشروع بالصيغة الدولية
+      eurRate: 250
     };
 
+    // يمكنك استبدال روابط الصور بروابط صورك المحلية داخل المستودع مثل: "images/cap-falcon.jpg"
     const OFFERS = [
       {
         category: "trips",
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80",
         badgeAr: "نزهة قصيرة • نهارية",
         badgeFr: "Balade courte • De jour",
-        titleAr: "جولة ساحلية رأس فالكون (قارب نزهة)",
-        titleFr: "Balade côtière Cap Falcon (Bateau)",
+        titleAr: "جولة ساحلية رأس فالكون",
+        titleFr: "Balade côtière Cap Falcon",
         metaAr: "📍 عين الترك / رأس فالكون • ⏱️ ~45–60 دقيقة",
         metaFr: "📍 Aïn El Turk / Cap Falcon • ⏱️ ~45–60 min",
         descAr: "جولة بحرية نهارية مريحة ضمن الحدود الملاحية المسموح بها من ميناء القيد مع تجهيزات السلامة.",
-        descFr: "Sortie diurne confortable dans la limite autorisée depuis le port d'attache avec équipements de sécurité.",
+        descFr: "Sortie diurne confortable dans la limite autorisée depuis le port d'attache avec sécurité.",
         priceDzd: 18000,
         unitAr: "للرحلة",
         unitFr: "par sortie"
       },
       {
         category: "trips",
+        image: "https://images.unsplash.com/photo-1500514966906-fe245eea9344?auto=format&fit=crop&w=900&q=80",
         badgeAr: "رحلة متوسطة • نهارية",
         badgeFr: "Sortie moyenne • De jour",
         titleAr: "جولة الساحل الغربي واستراحة بحرية",
@@ -366,13 +479,14 @@
         metaAr: "📍 محيط عين الترك • ⏱️ ~1.5–2 ساعة",
         metaFr: "📍 Environs d'Aïn El Turk • ⏱️ ~1h30–2h",
         descAr: "مسار ساحلي نهارًا فقط يراعي حالة البحر مع وقت للراحة والتصوير والعودة الآمنة قبل نهاية النهار.",
-        descFr: "Itinéraire côtier de jour uniquement selon l'état de la mer avec pause photo et retour sécurisé.",
+        descFr: "Itinéraire côtier de jour uniquement selon l'état de la mer avec pause photo et retour sûr.",
         priceDzd: 28000,
         unitAr: "للرحلة",
         unitFr: "par sortie"
       },
       {
         category: "packages",
+        image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=900&q=80",
         badgeAr: "باقة عائلية • حجز مسبق",
         badgeFr: "Pack familial • Réservation",
         titleAr: "باقة نزهة عائلية أو لمجموعة صغيرة",
@@ -380,13 +494,14 @@
         metaAr: "📍 عين الترك • 👥 مقاعد محدودة",
         metaFr: "📍 Aïn El Turk • 👥 Places limitées",
         descAr: "برمجة منظمة للعائلات والمجموعات الصغيرة في إطار احترام الضوابط وسعة القارب المحددة.",
-        descFr: "Organisation adaptée aux familles et petits groupes dans le respect des règles et de la capacité.",
+        descFr: "Organisation adaptée aux familles et petits groupes dans le respect des règles et places.",
         priceDzd: 35000,
         unitAr: "للباقة",
         unitFr: "par pack"
       },
       {
         category: "services",
+        image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
         badgeAr: "تنسيق ومرافقة",
         badgeFr: "Coordination & accueil",
         titleAr: "تنظيم زيارة وبرنامج رحلة في وهران",
@@ -394,22 +509,50 @@
         metaAr: "📍 وهران / عين الترك • 💬 تأكيد مسبق",
         metaFr: "📍 Oran / Aïn El Turk • 💬 Confirmation préalable",
         descAr: "مساعدة الزوار والمصطافين على تنسيق المواعيد وتعليمات الوصول ونقطة الانطلاق قبل الرحلة.",
-        descFr: "Aide aux visiteurs pour coordonner les horaires, l'accès et le point de départ avant la sortie.",
+        descFr: "Aide aux visiteurs pour coordonner les horaires, l'accès et le point de départ.",
         priceDzd: 12000,
         unitAr: "للخدمة",
         unitFr: "par prestation"
       }
     ];
 
+    const GALLERY = [
+      {
+        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+        capAr: "مياه ساحلية وهدوء البحر",
+        capFr: "Eaux côtières & calme marin"
+      },
+      {
+        image: "https://images.unsplash.com/photo-1528154291023-a6525fabe5b4?auto=format&fit=crop&w=900&q=80",
+        capAr: "إبحار نهاري مريح",
+        capFr: "Navigation diurne agréable"
+      },
+      {
+        image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
+        capAr: "زرقة المتوسط وأمواج الساحل",
+        capFr: "Bleu méditerranéen & côte"
+      },
+      {
+        image: "https://images.unsplash.com/photo-1476673160081-cf065607f449?auto=format&fit=crop&w=900&q=80",
+        capAr: "أفق بحري مفتوح في النهار",
+        capFr: "Horizon marin de jour"
+      }
+    ];
+
     const TEXTS = {
       ar: {
         dir: "rtl",
-        title: "سفير البحر — رحلات بحرية وخدمات في وهران",
-        heroTitle: "رحلات بحرية وخدمات منظمة في وهران",
-        heroSub: "باقات نزهة ساحلية نهارية، مواعيد واضحة، وحجز مباشر عبر واتساب في محيط عين الترك / رأس فالكون وفق ضوابط السلامة وحالة البحر.",
-        ctaOffers: "تصفح العروض",
-        ctaRules: "شروط التشغيل والحجز",
-        offersHeading: "العروض والباقات المتاحة",
+        title: "بوشطر للسياحة البحرية — رحلات وخدمات في وهران",
+        navOffers: "العروض",
+        navGallery: "مشاهد الساحل",
+        navRules: "الضوابط",
+        heroTag: "بوشطر للسياحة البحرية • وهران، عين الترك & رأس فالكون",
+        heroTitle: "بوشطر للسياحة البحرية في وهران",
+        heroSub: "رحلات نزهة بحرية ساحلية نهارية في محيط عين الترك ورأس فالكون بتنظيم واضح وحجز مباشر عبر واتساب وفق حالة البحر والضوابط الملاحية.",
+        ctaOffers: "استعرض الباقات",
+        ctaGallery: "شاهد أجواء البحر",
+        offersHeading: "عروض بوشطر للسياحة البحرية",
+        galleryHeading: "أجواء الساحل والرحلات البحرية",
         filters: {
           all: "الكل",
           trips: "رحلات بحرية",
@@ -429,16 +572,21 @@
           "الأسعار المعروضة قابلة للتحديث حسب الموسم، ومدة الجولة، وطبيعة الباقة المتفق عليها.",
           "يُرجى الوصول قبل موعد الانطلاق بوقت كافٍ لاستكمال إجراءات الصعود والسلامة."
         ],
-        footer: "سفير البحر (Safir El Bahr) — واجهة عرض وحجز قابلة للنشر على GitHub Pages."
+        footer: "بوشطر للسياحة البحرية — وهران، الساحل الغربي • منصة عرض وحجز على GitHub Pages."
       },
       fr: {
         dir: "ltr",
-        title: "Safir El Bahr — Sorties mer et services à Oran",
-        heroTitle: "Sorties en mer et services organisés à Oran",
-        heroSub: "Packs de balade côtière de jour, horaires clairs et réservation directe via WhatsApp autour d'Aïn El Turk / Cap Falcon selon la météo et la sécurité.",
-        ctaOffers: "Voir les offres",
-        ctaRules: "Conditions de sortie",
-        offersHeading: "Offres et formules disponibles",
+        title: "Boucheteur Tourisme Maritime — Sorties mer et services à Oran",
+        navOffers: "Offres",
+        navGallery: "Littoral",
+        navRules: "Conditions",
+        heroTag: "Boucheteur Tourisme Maritime • Oran, Aïn El Turk & Cap Falcon",
+        heroTitle: "Boucheteur Tourisme Maritime à Oran",
+        heroSub: "Sorties côtières de jour autour d'Aïn El Turk et du Cap Falcon avec horaires clairs et réservation directe sur WhatsApp selon l'état de la mer.",
+        ctaOffers: "Voir les packs",
+        ctaGallery: "Ambiance mer",
+        offersHeading: "Offres Boucheteur Tourisme Maritime",
+        galleryHeading: "Ambiance côtière & sorties en mer",
         filters: {
           all: "Tout",
           trips: "Sorties mer",
@@ -458,7 +606,7 @@
           "Les tarifs affichés peuvent évoluer selon la saison, la durée de la balade et la formule choisie.",
           "Merci d'arriver en avance pour l'accueil et les consignes de sécurité avant le départ."
         ],
-        footer: "Safir El Bahr — Vitrine de présentation et réservation déployable sur GitHub Pages."
+        footer: "Boucheteur Tourisme Maritime — Oran, Côte Ouest • Vitrine déployable sur GitHub Pages."
       }
     };
 
@@ -470,8 +618,7 @@
 
     function formatPrice(dzd) {
       if (state.currency === "EUR") {
-        const eur = Math.round(dzd / CONFIG.eurRate);
-        return `${eur} €`;
+        return `${Math.round(dzd / CONFIG.eurRate)} €`;
       }
       return `${dzd.toLocaleString("fr-DZ")} د.ج`;
     }
@@ -479,8 +626,8 @@
     function buildWhatsappUrl(offer) {
       const title = state.lang === "ar" ? offer.titleAr : offer.titleFr;
       const msg = state.lang === "ar"
-        ? `السلام عليكم، أرغب في الاستفسار والحجز بخصوص: ${title}`
-        : `Bonjour, je souhaite réserver ou demander des informations pour : ${title}`;
+        ? `السلام عليكم، أرغب في الاستفسار والحجز مع بوشطر للسياحة البحرية بخصوص: ${title}`
+        : `Bonjour, je souhaite réserver auprès de Boucheteur Tourisme Maritime pour : ${title}`;
       return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -491,11 +638,16 @@
       document.title = t.title;
 
       document.getElementById("brand-name").textContent = state.lang === "ar" ? CONFIG.brandAr : CONFIG.brandFr;
+      document.getElementById("nav-offers").textContent = t.navOffers;
+      document.getElementById("nav-gallery").textContent = t.navGallery;
+      document.getElementById("nav-rules").textContent = t.navRules;
+      document.getElementById("hero-tag").textContent = t.heroTag;
       document.getElementById("hero-title").textContent = t.heroTitle;
       document.getElementById("hero-sub").textContent = t.heroSub;
       document.getElementById("hero-cta-offers").textContent = t.ctaOffers;
-      document.getElementById("hero-cta-rules").textContent = t.ctaRules;
+      document.getElementById("hero-cta-gallery").textContent = t.ctaGallery;
       document.getElementById("offers-heading").textContent = t.offersHeading;
+      document.getElementById("gallery-heading").textContent = t.galleryHeading;
       document.getElementById("rules-title").textContent = t.rulesTitle;
       document.getElementById("faq-title").textContent = t.faqTitle;
       document.getElementById("footer-text").textContent = t.footer;
@@ -516,27 +668,40 @@
 
       const gridEl = document.getElementById("offers-grid");
       gridEl.innerHTML = "";
-      const filtered = OFFERS.filter((item) => state.category === "all" || item.category === state.category);
-
-      filtered.forEach((offer) => {
+      OFFERS.filter((item) => state.category === "all" || item.category === state.category).forEach((offer) => {
         const card = document.createElement("article");
         card.className = "card";
         card.innerHTML = `
-          <div>
-            <span class="badge">${state.lang === "ar" ? offer.badgeAr : offer.badgeFr}</span>
-            <h3 class="card-title">${state.lang === "ar" ? offer.titleAr : offer.titleFr}</h3>
-            <div class="card-meta">${state.lang === "ar" ? offer.metaAr : offer.metaFr}</div>
-            <p class="card-desc">${state.lang === "ar" ? offer.descAr : offer.descFr}</p>
-          </div>
-          <div>
-            <div class="price-box">
-              <span class="price">${formatPrice(offer.priceDzd)}</span>
-              <span class="unit"> / ${state.lang === "ar" ? offer.unitAr : offer.unitFr}</span>
+          <img class="card-img" src="${offer.image}" alt="${state.lang === "ar" ? offer.titleAr : offer.titleFr}" loading="lazy" />
+          <div class="card-body">
+            <div>
+              <span class="badge">${state.lang === "ar" ? offer.badgeAr : offer.badgeFr}</span>
+              <h3 class="card-title">${state.lang === "ar" ? offer.titleAr : offer.titleFr}</h3>
+              <div class="card-meta">${state.lang === "ar" ? offer.metaAr : offer.metaFr}</div>
+              <p class="card-desc">${state.lang === "ar" ? offer.descAr : offer.descFr}</p>
             </div>
-            <a class="btn-book" href="${buildWhatsappUrl(offer)}" target="_blank" rel="noopener noreferrer">${t.bookBtn}</a>
+            <div>
+              <div class="price-box">
+                <span class="price">${formatPrice(offer.priceDzd)}</span>
+                <span class="unit"> / ${state.lang === "ar" ? offer.unitAr : offer.unitFr}</span>
+              </div>
+              <a class="btn-book" href="${buildWhatsappUrl(offer)}" target="_blank" rel="noopener noreferrer">${t.bookBtn}</a>
+            </div>
           </div>
         `;
         gridEl.appendChild(card);
+      });
+
+      const galleryEl = document.getElementById("gallery-grid");
+      galleryEl.innerHTML = "";
+      GALLERY.forEach((g) => {
+        const box = document.createElement("div");
+        box.className = "gallery-item";
+        box.innerHTML = `
+          <img src="${g.image}" alt="${state.lang === "ar" ? g.capAr : g.capFr}" loading="lazy" />
+          <div class="gallery-caption">${state.lang === "ar" ? g.capAr : g.capFr}</div>
+        `;
+        galleryEl.appendChild(box);
       });
 
       const rulesUl = document.getElementById("rules-list");
