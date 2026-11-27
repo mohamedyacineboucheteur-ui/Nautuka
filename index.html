@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="dz" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوشطر للسياحة البحرية — صيف 2027 وذكريات الساحل</title>
+  <title>بوشطر للسياحة البحرية — رحلات وحفلات بحرية وهران</title>
   <style>
     :root {
       --bg: #f1f8fc;
@@ -13,7 +13,6 @@
       --ocean: #056da3;
       --ocean-deep: #034366;
       --sand: #e6f4fb;
-      --summer: #0c7b93;
       --border: #cfe4f1;
       --wa: #0e7c58;
     }
@@ -46,7 +45,7 @@
     }
 
     .nav {
-      max-width: 1240px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -65,8 +64,8 @@
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 15px;
-      font-size: 0.9rem;
+      gap: 16px;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
@@ -94,11 +93,10 @@
       padding: 8px 12px;
       border-radius: 8px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     button {
-      font-weight: 700;
       cursor: pointer;
     }
 
@@ -109,49 +107,42 @@
     }
 
     .hero {
-      min-height: 520px;
+      min-height: 510px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       color: #ffffff;
-      padding: 72px 20px;
+      padding: 70px 20px;
       background:
-        linear-gradient(180deg, rgba(3, 52, 82, 0.64), rgba(5, 109, 163, 0.72)),
-        url("Screenshot 2026-11-27 001428.jpg") center/cover no-repeat;
+        linear-gradient(180deg, rgba(3, 52, 82, 0.62), rgba(5, 109, 163, 0.70)),
+        url("images/cove-boats.jpg") center/cover no-repeat;
     }
 
     .hero-box {
-      max-width: 880px;
+      max-width: 840px;
     }
 
     .hero-pill {
       display: inline-block;
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.4);
-      padding: 6px 16px;
+      padding: 5px 15px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: clamp(1.75rem, 4vw, 2.7rem);
+      font-size: clamp(1.75rem, 4vw, 2.65rem);
       font-weight: 900;
-      margin-bottom: 12px;
-    }
-
-    .hero-tagline {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #e6f6ff;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .hero p {
-      font-size: 1.02rem;
-      opacity: 0.96;
+      font-size: 1.04rem;
+      opacity: 0.97;
       margin-bottom: 24px;
     }
 
@@ -182,63 +173,9 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1220px;
       margin: 40px auto;
       padding: 0 20px;
-    }
-
-    .summer-banner {
-      background: linear-gradient(120deg, var(--ocean-deep), var(--summer));
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 28px;
-      margin-bottom: 44px;
-      box-shadow: 0 12px 28px rgba(3, 67, 102, 0.14);
-    }
-
-    .summer-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .summer-badge {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
-    }
-
-    .summer-banner h2 {
-      font-size: 1.5rem;
-      font-weight: 900;
-      margin-bottom: 10px;
-    }
-
-    .summer-banner p {
-      font-size: 0.98rem;
-      opacity: 0.96;
-      max-width: 900px;
-      margin-bottom: 18px;
-    }
-
-    .summer-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .summer-tag {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
     }
 
     .sec-head {
@@ -268,30 +205,30 @@
       border-color: var(--ocean);
     }
 
-    .promise-grid {
+    .vibe-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-bottom: 44px;
+      margin-bottom: 40px;
     }
 
-    .promise-card {
+    .vibe-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 6px 18px rgba(8, 35, 59, 0.04);
     }
 
-    .promise-card h3 {
-      font-size: 1.06rem;
+    .vibe-card h3 {
+      font-size: 1.04rem;
       color: var(--ocean-deep);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-weight: 800;
     }
 
-    .promise-card p {
-      font-size: 0.92rem;
+    .vibe-card p {
+      font-size: 0.91rem;
       color: var(--muted);
     }
 
@@ -354,7 +291,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 18px;
     }
 
@@ -371,7 +308,7 @@
 
     .card-img {
       width: 100%;
-      height: 190px;
+      height: 195px;
       object-fit: cover;
       display: block;
       background: var(--sand);
@@ -397,32 +334,32 @@
     }
 
     .card-title {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 900;
       margin-bottom: 6px;
     }
 
     .card-meta {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       font-weight: 600;
     }
 
     .card-desc {
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .price-box {
       border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-bottom: 10px;
+      padding-top: 11px;
+      margin-bottom: 12px;
     }
 
     .price {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 900;
       color: var(--ocean-deep);
     }
@@ -432,32 +369,33 @@
       color: var(--muted);
     }
 
-    .mini-form {
+    .quick-book {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 10px;
     }
 
-    .mini-form .full {
+    .quick-book .full {
       grid-column: 1 / -1;
     }
 
-    .mini-form input {
+    .quick-book input {
       width: 100%;
       padding: 7px 10px;
       font-size: 0.84rem;
+      font-weight: 600;
     }
 
     .btn-book {
       display: block;
       width: 100%;
+      border: none;
       text-align: center;
       text-decoration: none;
       background: var(--wa);
       color: #ffffff;
       padding: 10px 14px;
-      border: none;
       border-radius: 10px;
       font-weight: 800;
       font-size: 0.9rem;
@@ -502,7 +440,7 @@
       background: linear-gradient(transparent, rgba(3, 34, 56, 0.88));
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     footer {
@@ -520,14 +458,13 @@
     <div class="nav">
       <a href="#" class="brand" id="brand-name">⚓ بوشطر للسياحة البحرية</a>
       <nav class="nav-links">
-        <a href="#summer-2027" id="nav-summer">صيف 2027</a>
-        <a href="#promise-section" id="nav-promise">وعدنا وتجربتنا</a>
-        <a href="#boat-section" id="nav-boat">القارب</a>
-        <a href="#offers-section" id="nav-offers">العروض والحجز</a>
-        <a href="#oran-gallery" id="nav-oran">صور الساحل</a>
+        <a href="#boat-section" id="nav-boat">القارب والمزايا</a>
+        <a href="#offers-section" id="nav-offers">الحجز الفردي والجماعي</a>
+        <a href="#oran-gallery" id="nav-oran">صور الرحلات والساحل</a>
       </nav>
       <div class="controls">
         <select id="lang-select" aria-label="Language">
+          <option value="dz">الدارجة الجزائرية</option>
           <option value="ar">العربية</option>
           <option value="fr">Français</option>
         </select>
@@ -541,46 +478,34 @@
 
   <section class="hero">
     <div class="hero-box">
-      <span class="hero-pill" id="hero-pill">من عين تموشنت إلى غرب الشريط الساحلي الوهراني</span>
+      <span class="hero-pill" id="hero-pill">الشريط الساحلي الوهراني</span>
       <h1 id="hero-title">رحلات بحرية وحفلات على متن قارب النزهة</h1>
-      <div class="hero-tagline" id="hero-tagline">راحة البحر... وجمال الساحل من عين تموشنت إلى غرب وهران</div>
       <p id="hero-sub">
-        احجز مكانك الفردي أو نظّم رحلة جماعية وحفلة بحرية مميزة بين سواحل عين تموشنت وغرب وهران، على متن قارب مريح بطول 6.70 متر و11 مقعدًا فاخرًا يجمع بين الأناقة والوضوح والثقة.
+        احجز مكانك الفردي أو نظّم رحلة جماعية وحفلة بحرية مميزة سواحل وهران، على متن قارب مريح بطول 6.70 متر و11 مقعدًا فاخرًا.
       </p>
       <div class="hero-btns">
         <a href="#offers-section" class="btn-primary" id="hero-cta-book">احجز رحلتك الآن</a>
-        <a href="#summer-2027" class="btn-ghost" id="hero-cta-summer">باقات صيف 2027</a>
+        <a href="#oran-gallery" class="btn-ghost" id="hero-cta-oran">شاهد صور الساحل</a>
       </div>
     </div>
   </section>
 
   <main class="container">
-    <section id="summer-2027" class="summer-banner">
-      <div class="summer-top">
-        <span class="summer-badge" id="summer-badge">☀️ موسم صيف 2027 • ذكريات لا تُنسى</span>
-      </div>
-      <h2 id="summer-title">إلى المتخرجين، أصحاب شهادة البكالوريا، والباحثين عن صيف 2027 مميز</h2>
-      <p id="summer-desc">
-        احتفل بنجاحك وتخرّجك واصنع ذكريات صيفية لا تُنسى على أمواج البحر بين عين تموشنت وغرب وهران؛ سواء بمقعد فردي وسط أجواء ممتعة أو برحلة جماعية وحفلة تخرّج خاصة مع أصدقائك وعائلتك.
-      </p>
-      <div class="summer-tags" id="summer-tags"></div>
-    </section>
-
-    <section id="promise-section">
+    <section id="vibe-section">
       <div class="sec-head">
-        <h2 id="promise-heading">لماذا يختار ضيوفنا بوشطر للسياحة البحرية؟</h2>
+        <h2 id="vibe-heading">علاش الناس تخير تطلع معانا في البحر؟</h2>
       </div>
-      <div class="promise-grid" id="promise-grid"></div>
+      <div class="vibe-grid" id="vibe-grid"></div>
     </section>
 
     <section id="boat-section" class="boat-showcase">
       <div class="boat-img-wrap">
-        <img src="boat-670.jpg" alt="قارب النزهة 6.70 متر — بوشطر للسياحة البحرية" />
+        <img src="images/boat-670.jpg" alt="قارب النزهة 6.70 متر — بوشطر للسياحة البحرية" />
       </div>
       <div class="boat-details">
         <h3 id="boat-title">قارب نزهة عصري بطول 6.70 متر — راحة وأناقة في البحر</h3>
         <p id="boat-desc">
-          وعدنا لك واضح ونلمسه معك في الواقع: تجربة بحرية مريحة، منظمة، وممتعة على طول المسار الممتد من عين تموشنت نحو غرب وهران، بمقاعد جلدية مطرزة وأرضية فوم EVA خشب وتجهيزات متكاملة.
+          مصمم للنزهات السياحية والحفلات الخاصة والرحلات البحرية الممتعة بلمسات فاخرة تمنحك وضيوفك تجربة بحرية لا تُنسى.
         </p>
         <div class="specs-grid" id="specs-grid"></div>
         <a id="boat-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-book">
@@ -591,7 +516,7 @@
 
     <section id="offers-section">
       <div class="sec-head">
-        <h2 id="offers-heading">عروض الحجز الفردي والرحلات الجماعية والحفلات وصيف 2027</h2>
+        <h2 id="offers-heading">عروض الحجز الفردي والرحلات الجماعية والحفلات</h2>
         <div class="filters" id="filters"></div>
       </div>
       <div class="grid" id="offers-grid"></div>
@@ -599,79 +524,91 @@
 
     <section id="oran-gallery" style="margin-top: 46px;">
       <div class="sec-head">
-        <h2 id="oran-heading">صور السكرين شوت الأصلية من رحلاتنا وسواحل وهران وعين تموشنت</h2>
+        <h2 id="oran-heading">صور حقيقية من رحلاتنا وسواحل وهران</h2>
       </div>
       <div class="gallery-grid" id="oran-grid"></div>
     </section>
   </main>
 
   <footer id="footer-text">
-    بوشطر للسياحة البحرية — راحة البحر وجمال الساحل من عين تموشنت إلى غرب وهران.
+    بوشطر للسياحة البحرية — رحلات وحفلات بحرية وهران.
   </footer>
 
   <script>
     const CONFIG = {
+      brandDz: "⚓ بوشطر للسياحة البحرية",
       brandAr: "⚓ بوشطر للسياحة البحرية",
       brandFr: "⚓ Boucheteur Tourisme Maritime",
       whatsapp: "213658900112",
       eurRate: 250
     };
 
-    const SUMMER_TAGS = {
-      ar: [
-        "🎓 للمتخرجين الجدد",
-        "📜 لحاصلين على شهادة البكالوريا",
-        "🌊 لعشّاق المغامرة والبحر في صيف 2027",
-        "🎉 لحفلات التخرّج والرحلات الجماعية"
+    const VIBES = {
+      dz: [
+        {
+          title: "راسك يرتاح والجو نقي",
+          desc: "ماشي غير إشهار وهدرة؛ الباطو نقي، الكل واضح من اللول، والبحر ينسّيك في الضغط والتعب."
+        },
+        {
+          title: "اللي نقولوه تلقاه في الصح",
+          desc: "الصور، القعدة، والراحة اللي تشوفها هنا هي اللي تعيشها فوق الماء مع صحابك ولا فاميلتك."
+        },
+        {
+          title: "كل واحد وقعدتو",
+          desc: "تحب بلاصة وحدك تستمتع بالبحر، ولا تلمّ الشلة، ولا دير فرحة ولا تخرّج؛ نرتبوها على حسابك."
+        },
+        {
+          title: "نسمعولك باش نزيدو نتحسنو",
+          desc: "رايك يهمنا بزاف؛ كل خرجـة تعلمنا نزيدو نرقّيو الخدمة باش الجاية تكون أحسن."
+        }
       ],
-      fr: [
-        "🎓 Jeunes diplômés",
-        "📜 Bacheliers 2027",
-        "🌊 Évasion & souvenirs d'été 2027",
-        "🎉 Fêtes de réussite & sorties groupe"
-      ]
-    };
-
-    const PROMISES = {
       ar: [
         {
-          title: "تجربة مبنية على راحتك وثقتك",
-          desc: "نركز على الطمأنينة ووضوح التفاصيل قبل الرحلة وأثناءها، حتى يشعر الفرد والعائلة والمجموعة بالراحة من أول تواصل."
+          title: "راحة بال ووضوح من البداية",
+          desc: "الأمر يتجاوز مجرد إعلان؛ تفاصيل واضحة، قارب مريح، وأجواء بحرية تمنحك صفاءً ومتعة حقيقية."
         },
         {
-          title: "وعد واضح يتحقق بالدليل",
-          desc: "ما نعد به على متن القارب نبرزه بصور حقيقية، ومواصفات واضحة، وتنظيم عملي يليق بلحظاتك البحرية."
+          title: "وعد يظهر في الواقع",
+          desc: "ما نعرضه هو ما تجده على متن القارب: تنظيم عملي، صور حقيقية، وتجربة يلمسها الضيف بنفسه."
         },
         {
-          title: "تخصيص يناسب كل مناسبة",
-          desc: "سواء كنت تبحث عن مقعد فردي هادئ، أو رحلة جماعية، أو حفلة تخرّج ومناسبة خاصة، نصمم التجربة بما يناسب ذوقك."
+          title: "مرونة تناسب كل لحظة",
+          desc: "رحلة فردية هادئة، خرجات جماعية، أو مناسبات وحفلات؛ نصمم التجربة بما يلائم وقتك ومزاجك."
         },
         {
-          title: "تطوير مستمر من آراء ضيوفنا",
-          desc: "نستمع لملاحظات زبائننا لنطوّر خدماتنا باستمرار وتبقى كل رحلة أفضل من سابقتها."
+          title: "تطوير مستمر مع ضيوفنا",
+          desc: "ملاحظات زبائننا هي أساس التحسين المستمر لتبقى كل رحلة أفضل من سابقتها."
         }
       ],
       fr: [
         {
-          title: "Pensé pour votre confort et confiance",
-          desc: "Nous mettons l'accent sur la clarté des détails et la sérénité afin que chacun profite pleinement de l'instant."
+          title: "Sérénité et clarté dès le départ",
+          desc: "Plus qu'une simple annonce : un cadre soigné, des infos claires et l'air marin pour décrocher vraiment."
         },
         {
-          title: "Une promesse tenue par la preuve",
-          desc: "Chaque sortie reflète ce que nous annonçons : un bateau soigné, des vues réelles et une organisation attentive."
+          title: "Une promesse visible sur l'eau",
+          desc: "Ce que vous voyez est ce que vous vivez : confort à bord, photos réelles et accueil attentif."
         },
         {
-          title: "Adapté à chaque envie en mer",
-          desc: "Place individuelle, sortie collective ou fête de réussite : chaque formule s'adapte à votre moment."
+          title: "Flexible selon votre moment",
+          desc: "Place individuelle, sortie entre amis ou fête privée : on s'adapte à votre envie."
         },
         {
-          title: "Évolution continue avec nos hôtes",
-          desc: "Vos retours guident l'amélioration continue de l'accueil et du déroulement de nos sorties."
+          title: "Toujours mieux avec vos retours",
+          desc: "Vos avis nous aident à ajuster et améliorer chaque sortie au fil du temps."
         }
       ]
     };
 
     const SPECS = {
+      dz: [
+        "🚤 الطول: 6.70 متر",
+        "💺 السعة: 11 بلاصة ثابتة",
+        "🛋️ كراسي جلد مخدومين مليح",
+        "🪵 أرضية EVA شكل خشب",
+        "🧭 شاشة ملاحة وموتور Yamaha",
+        "🛟 سلم، بوفات، ولي جيلي سفتاج"
+      ],
       ar: [
         "🚤 الطول: 6.70 متر",
         "💺 السعة: 11 مقعدًا ثابتًا",
@@ -692,319 +629,174 @@
 
     const OFFERS = [
       {
-        id: "solo-oran",
         category: "individual",
-        image: "Screenshot 2026-11-27 001451.jpg",
+        image: "images/cliffs-cove.jpg",
+        badgeDz: "بلاصة فردية • البلايص محدودين",
         badgeAr: "حجز فردي • أماكن محدودة",
         badgeFr: "Place individuelle • Places limitées",
+        titleDz: "تيكي فردي — تحويسة ساحل غرب وهران",
         titleAr: "تذكرة فردية — نزهة ساحل غرب وهران",
         titleFr: "Place individuelle — Balade côte ouest Oran",
+        metaDz: "🌊 الخلجان الصخرية وغرب وهران • 💺 قعدة مريحة",
         metaAr: "🌊 الخلجان الصخرية وغرب وهران • 💺 مقعد مريح",
         metaFr: "🌊 Criques rocheuses & Ouest Oran • 💺 Siège confort",
+        descDz: "احجز بلاصتك وحدك وبدّل الجو وسط البحر والمناظر الشابة على باطو مجهز كامل.",
         descAr: "احجز مكانك الفردي واستمتع بأجواء البحر والمناظر الساحلية على متن قارب مجهّز بالكامل.",
         descFr: "Réservez votre place individuelle et profitez de la mer à bord d'un bateau tout équipé.",
         priceDzd: 4500,
+        unitDz: "للواحد",
         unitAr: "للشخص",
         unitFr: "par personne"
       },
       {
-        id: "solo-temouchent",
         category: "individual",
-        image: "Screenshot 2026-11-27 001651.jpg",
+        image: "images/habibas-sunset.jpg",
+        badgeDz: "بلاصة فردية • خرجة في البحر",
         badgeAr: "حجز فردي • جولة بحرية",
         badgeFr: "Place individuelle • Sortie mer",
-        titleAr: "تذكرة فردية — إبحار نحو عين تموشنت والجزر",
-        titleFr: "Place individuelle — Cap vers Aïn Témouchent & îles",
-        metaAr: "🌊 الساحل الغربي إلى عين تموشنت",
-        metaFr: "🌊 Côte ouest vers Aïn Témouchent",
+        titleDz: "تيكي فردي — إبحار نحو الجزر",
+        titleAr: "تذكرة فردية — إبحار نحو الجزر",
+        titleFr: "Place individuelle — Cap vers les îles",
+        metaDz: "🌊 الساحل الغربي",
+        metaAr: "🌊 الساحل الغربي",
+        metaFr: "🌊 Côte ouest",
+        descDz: "خرجة بحرية زينة تريّح فيها راسك بين زرقة البحر والخلجان.",
         descAr: "تجربة بحرية ممتعة للفرد بين زرقة المتوسط والخلجان الساحلية الخلابة.",
         descFr: "Une expérience maritime agréable en solo entre bleu méditerranéen et criques.",
-        priceDzd: 6000,
+        priceDzd: 4500,
+        unitDz: "للواحد / ساعة ونص",
         unitAr: "للشخص",
-        unitFr: "par personne"
+        unitFr: "par personne / 1h30"
       },
       {
-        id: "group-route",
         category: "group",
-        image: "Screenshot 2026-11-27 001722.jpg",
+        image: "images/bay-birds.jpg",
+        badgeDz: "خرجة جماعية • سياحة",
         badgeAr: "حجز جماعي • رحلة سياحية",
         badgeFr: "Réservation groupe • Sortie touristique",
-        titleAr: "رحلة سياحية جماعية من عين تموشنت إلى غرب وهران",
-        titleFr: "Sortie collective d'Aïn Témouchent à l'ouest d'Oran",
+        titleDz: "رحلة جماعية للسياحة نحو غرب وهران",
+        titleAr: "رحلة سياحية جماعية إلى غرب وهران",
+        titleFr: "Sortie collective vers l'ouest d'Oran",
+        metaDz: "👥 حتى 11 راكب • 🌊 مسار ساحلي",
         metaAr: "👥 حتى 11 راكبًا • 🌊 مسار ساحلي سياحي",
         metaFr: "👥 Jusqu'à 11 passagers • 🌊 Parcours côtier",
+        descDz: "لمّ صحابك ولا فاميلتك وديرو خرجة منظمة تكتشفو فيها أجمل بلايص الساحل.",
         descAr: "رحلة جماعية منظمة للأصدقاء أو العائلات أو مجموعات الزوار لاكتشاف أجمل المقاطع الساحلية.",
         descFr: "Sortie collective conviviale pour amis, familles ou visiteurs le long du littoral.",
         priceDzd: 32000,
+        unitDz: "للخرجة الجماعية",
         unitAr: "للرحلة الجماعية",
         unitFr: "par sortie groupe"
       },
       {
-        id: "parties-private",
         category: "parties",
-        image: "Screenshot 2026-11-27 001543.jpg",
+        image: "images/sea-picnic.jpg",
+        badgeDz: "حفلات ومناسبات",
         badgeAr: "حفلات ومناسبات خاصة",
         badgeFr: "Fêtes & événements privés",
+        titleDz: "حفلات ومناسبات خاصة فوق القارب",
         titleAr: "إقامة حفلات ومناسبات خاصة على متن القارب",
         titleFr: "Organisation fêtes & événements à bord",
+        metaDz: "🎉 أعياد ميلاد، نجاح، وجلسات • 💺 حتى 11 بلاصة",
         metaAr: "🎉 أعياد ميلاد وجلسات بحرية • 💺 حتى 11 مقعدًا",
-        metaFr: "🎉 Anniversaires & moments en mer • 💺 11 places",
+        metaFr: "🎉 Anniversaires, réussite & moments en mer • 💺 11 places",
+        descDz: "دير فرحتك ولا مناسبتك وسط البحر في جو شباب وقعدة مريحة تبقى ذكرى شابة.",
         descAr: "اجعل مناسبتك أو احتفالك مميزًا في عرض البحر بأجواء راقية ومقاعد جلدية مريحة وأرضية خشبية أنيقة.",
         descFr: "Célébrez vos moments spéciaux en mer dans un cadre élégant avec sièges cuir et pont EVA.",
         priceDzd: 38000,
+        unitDz: "للمناسبة",
         unitAr: "للمناسبة",
         unitFr: "par événement"
-      },
-      {
-        id: "summer-2027-graduates",
-        category: "summer2027",
-        image: "Screenshot 2026-11-27 001428.jpg",
-        badgeAr: "☀️ صيف 2027 • متخرجون وبكالوريا",
-        badgeFr: "☀️ Été 2027 • Diplômés & Bac",
-        titleAr: "باقة صيف 2027 للمتخرجين وأصحاب البكالوريا والباحثين عن الذكريات",
-        titleFr: "Pack Été 2027 Diplômés, Bac & Souvenirs Mer",
-        metaAr: "🎓 احتفال بالنجاح والتخرّج • 🌊 عين تموشنت إلى غرب وهران",
-        metaFr: "🎓 Célébration réussite & diplômes • 🌊 Aïn Témouchent – Ouest Oran",
-        descAr: "تجربة صيفية 2027 مصممة لتبقى ذكرى لا تُنسى للمتخرجين والحاصلين على شهادة البكالوريا ومحبي البحر والرحلات.",
-        descFr: "Une expérience estivale 2027 pensée comme un souvenir inoubliable pour les bacheliers, diplômés et amateurs de mer.",
-        priceDzd: 35000,
-        unitAr: "للباقة",
-        unitFr: "par pack"
       }
     ];
 
     const ORAN_SCENES = [
-      { image: "Screenshot 2026-11-26 224955.jpg", capAr: "Screenshot 2026-11-26 224955.jpg", capFr: "Screenshot 2026-11-26 224955.jpg" },
-      { image: "Screenshot 2026-11-27 001428.jpg", capAr: "Screenshot 2026-11-27 001428.jpg", capFr: "Screenshot 2026-11-27 001428.jpg" },
-      { image: "Screenshot 2026-11-27 001451.jpg", capAr: "Screenshot 2026-11-27 001451.jpg", capFr: "Screenshot 2026-11-27 001451.jpg" },
-      { image: "Screenshot 2026-11-27 001519.jpg", capAr: "Screenshot 2026-11-27 001519.jpg", capFr: "Screenshot 2026-11-27 001519.jpg" },
-      { image: "Screenshot 2026-11-27 001543.jpg", capAr: "Screenshot 2026-11-27 001543.jpg", capFr: "Screenshot 2026-11-27 001543.jpg" },
-      { image: "Screenshot 2026-11-27 001601.jpg", capAr: "Screenshot 2026-11-27 001601.jpg", capFr: "Screenshot 2026-11-27 001601.jpg" },
-      { image: "Screenshot 2026-11-27 001625.jpg", capAr: "Screenshot 2026-11-27 001625.jpg", capFr: "Screenshot 2026-11-27 001625.jpg" },
-      { image: "Screenshot 2026-11-27 001651.jpg", capAr: "Screenshot 2026-11-27 001651.jpg", capFr: "Screenshot 2026-11-27 001651.jpg" },
-      { image: "Screenshot 2026-11-27 001722.jpg", capAr: "Screenshot 2026-11-27 001722.jpg", capFr: "Screenshot 2026-11-27 001722.jpg" },
-      { image: "Screenshot 2026-11-27 001750.jpg", capAr: "Screenshot 2026-11-27 001750.jpg", capFr: "Screenshot 2026-11-27 001750.jpg" }
+      {
+        image: "images/cove-boat.jpg",
+        capDz: "خلجان وماء فيروزي صافي",
+        capAr: "خلجان ومياه فيروزية صافية",
+        capFr: "Criques et eaux turquoise limpides"
+      },
+      {
+        image: "images/port-view.jpg",
+        capDz: "بلاصة الانطلاق والرسو على الساحل",
+        capAr: "نقطة الانطلاق والرسو على الساحل",
+        capFr: "Point de départ et mouillage côtier"
+      },
+      {
+        image: "images/paella-sea.jpg",
+        capDz: "قعدة وماكلة بحرية قدام البحر",
+        capAr: "جلسات ووجبات بحرية على الشاطئ",
+        capFr: "Moments conviviaux & repas face à la mer"
+      },
+      {
+        image: "images/lighthouse.jpg",
+        capDz: "المنارة التاريخية تطل على البحر",
+        capAr: "المنارة التاريخية المطلة على البحر",
+        capFr: "Phare historique surplombant la mer"
+      },
+      {
+        image: "images/deep-blue-cliff.jpg",
+        capDz: "زرقة البحر العميق والصخور",
+        capAr: "زرقة المياه العميقة والجروف الصخرية",
+        capFr: "Bleu profond et falaises côtières"
+      },
+      {
+        image: "images/turquoise-rocks.jpg",
+        capDz: "ممر صخري وماء صافي يشهي",
+        capAr: "ممر صخري ومياه ساحلية ساحرة",
+        capFr: "Passage rocheux et eaux cristallines"
+      },
+      {
+        image: "images/habibas-sunset.jpg",
+        capDz: "تحيا الجزائر",
+        capAr: "تحيا الجزائر",
+        capFr: "Vive l'Algérie"
+      },
+      {
+        image: "images/bay-birds.jpg",
+        capDz: "خليج هادي بين الصخور",
+        capAr: "خليج طبيعي هادئ بين الصخور",
+        capFr: "Baie naturelle paisible entre les rochers"
+      }
     ];
 
     const TEXTS = {
-      ar: {
+      dz: {
         dir: "rtl",
-        navSummer: "صيف 2027",
-        navPromise: "وعدنا وتجربتنا",
-        navBoat: "القارب",
-        navOffers: "العروض والحجز",
-        navOran: "صور الساحل",
-        heroPill: "من عين تموشنت إلى غرب الشريط الساحلي الوهراني",
+        navBoat: "القارب والمزايا",
+        navOffers: "الحجز الفردي والجماعي",
+        navOran: "صور الرحلات والساحل",
+        heroPill: "الشريط الساحلي الوهراني",
         heroTitle: "رحلات بحرية وحفلات على متن قارب النزهة",
-        heroTagline: "راحة البحر... وجمال الساحل من عين تموشنت إلى غرب وهران",
-        heroSub: "احجز مكانك الفردي أو نظّم رحلة جماعية وحفلة بحرية مميزة بين سواحل عين تموشنت وغرب وهران، على متن قارب مريح بطول 6.70 متر و11 مقعدًا فاخرًا يجمع بين الأناقة والوضوح والثقة.",
-        ctaBook: "احجز رحلتك الآن",
-        ctaSummer: "باقات صيف 2027",
-        summerBadge: "☀️ موسم صيف 2027 • ذكريات لا تُنسى",
-        summerTitle: "إلى المتخرجين، أصحاب شهادة البكالوريا، والباحثين عن صيف 2027 مميز",
-        summerDesc: "احتفل بنجاحك وتخرّجك واصنع ذكريات صيفية لا تُنسى على أمواج البحر بين عين تموشنت وغرب وهران؛ سواء بمقعد فردي وسط أجواء ممتعة أو برحلة جماعية وحفلة تخرّج خاصة مع أصدقائك وعائلتك.",
-        promiseHeading: "لماذا يختار ضيوفنا بوشطر للسياحة البحرية؟",
+        heroSub: "احجز بلاصتك وحدك ولا نظّم خرجة جماعية وحفلة بحرية شابة سواحل وهران، على قارب مريح طولو 6.70 متر و11 بلاصة.",
+        ctaBook: "احجز رحلتك دوكا",
+        ctaOran: "شوف صور الساحل",
+        vibeHeading: "علاش الناس تخير تطلع معانا في البحر؟",
         boatTitle: "قارب نزهة عصري بطول 6.70 متر — راحة وأناقة في البحر",
-        boatDesc: "وعدنا لك واضح ونلمسه معك في الواقع: تجربة بحرية مريحة، منظمة، وممتعة على طول المسار الممتد من عين تموشنت نحو غرب وهران، بمقاعد جلدية مطرزة وأرضية فوم EVA خشب وتجهيزات متكاملة.",
-        boatWa: "تواصل واحجز عبر واتساب",
-        offersHeading: "عروض الحجز الفردي والرحلات الجماعية والحفلات وصيف 2027",
-        oranHeading: "صور السكرين شوت الأصلية من رحلاتنا وسواحل وهران وعين تموشنت",
+        boatDesc: "مخدوم للنزهات السياحية والحفلات الخاصة والخرجات البحرية الممتعة نحو غرب وهران، بلمسات تخلّي قعدتك وما تنساش.",
+        boatWa: "تواصل واحجز في واتساب",
+        offersHeading: "عروض الحجز الفردي والرحلات الجماعية والحفلات",
+        oranHeading: "صور حقيقية من رحلاتنا وسواحل وهران",
         filters: {
           all: "الكل",
           individual: "حجز فردي",
           group: "رحلات جماعية",
-          parties: "حفلات ومناسبات",
-          summer2027: "صيف 2027"
+          parties: "حفلات ومناسبات"
         },
-        namePh: "الاسم الكامل",
-        seatsPh: "عدد المقاعد (1–11)",
-        datePh: "التاريخ المطلوب",
-        bookBtn: "إرسال طلب الحجز عبر واتساب",
-        footer: "بوشطر للسياحة البحرية — راحة البحر وجمال الساحل من عين تموشنت إلى غرب وهران."
+        namePh: "اسمك",
+        seatsPh: "عدد البلايص (1-11)",
+        datePh: "النهار اللي تحب",
+        bookBtn: "احجز في واتساب",
+        footer: "بوشطر للسياحة البحرية — رحلات وحفلات بحرية غرب وهران."
       },
-      fr: {
-        dir: "ltr",
-        navSummer: "Été 2027",
-        navPromise: "Notre Promesse",
-        navBoat: "Le Bateau",
-        navOffers: "Offres & Réservation",
-        navOran: "Galerie Mer & Côte",
-        heroPill: "D'Aïn Témouchent à la côte ouest d'Oran",
-        heroTitle: "Sorties en mer & fêtes à bord de notre bateau",
-        heroTagline: "Le confort en mer... et la beauté du littoral d'Aïn Témouchent à l'ouest d'Oran",
-        heroSub: "Réservez votre place individuelle ou organisez une sortie collective et une fête privée entre Aïn Témouchent et l'ouest d'Oran, à bord d'un bateau de 6,70 m et 11 places alliant confort, clarté et confiance.",
-        ctaBook: "Réserver maintenant",
-        ctaSummer: "Offres Été 2027",
-        summerBadge: "☀️ Saison Été 2027 • Souvenirs inoubliables",
-        summerTitle: "Diplômés, bacheliers et passionnés d'été 2027 : créez vos souvenirs en mer",
-        summerDesc: "Célébrez votre réussite, votre bac ou votre diplôme entre Aïn Témouchent et l'ouest d'Oran : place individuelle conviviale, sortie groupe ou fête privée à bord.",
-        promiseHeading: "Pourquoi choisir Boucheteur Tourisme Maritime ?",
-        boatTitle: "Bateau de plaisance 6,70 m — Confort et élégance en mer",
-        boatDesc: "Notre promesse se vérifie sur l'eau : une expérience fluide, accueillante et soignée entre Aïn Témouchent et l'ouest d'Oran, avec sièges cuir surpiqué et pont EVA.",
-        boatWa: "Contacter et réserver sur WhatsApp",
-        offersHeading: "Offres individuelles, sorties collectives, fêtes & Été 2027",
-        oranHeading: "Captures originales de nos sorties entre Oran et Aïn Témouchent",
-        filters: {
-          all: "Tout",
-          individual: "Place individuelle",
-          group: "Sorties groupe",
-          parties: "Fêtes & événements",
-          summer2027: "Été 2027"
-        },
-        namePh: "Nom complet",
-        seatsPh: "Places (1–11)",
-        datePh: "Date souhaitée",
-        bookBtn: "Réserver sur WhatsApp",
-        footer: "Boucheteur Tourisme Maritime — Confort en mer et littoral d'Aïn Témouchent à l'ouest d'Oran."
-      }
-    };
-
-    const state = { lang: "ar", currency: "DZD", category: "all" };
-
-    function fmtPrice(dzd) {
-      if (state.currency === "EUR") {
-        return `${Math.round(dzd / CONFIG.eurRate)} €`;
-      }
-      return `${dzd.toLocaleString("fr-DZ")} د.ج`;
-    }
-
-    function buildDetailedWhatsapp(title, priceText, nameVal, seatsVal, dateVal) {
-      const name = (nameVal || "").trim() || (state.lang === "ar" ? "غير محدد" : "Non précisé");
-      const seats = (seatsVal || "").trim() || (state.lang === "ar" ? "غير محدد" : "Non précisé");
-      const date = (dateVal || "").trim() || (state.lang === "ar" ? "غير محدد" : "Non précisée");
-
-      const msg = state.lang === "ar"
-        ? `مرحبًا بوشطر للسياحة البحرية، أرغب في تأكيد حجز:\n• العرض: ${title}\n• السعر التقديري: ${priceText}\n• الاسم: ${name}\n• عدد المقاعد: ${seats}\n• التاريخ المطلوب: ${date}`
-        : `Bonjour Boucheteur Tourisme Maritime, voici ma demande de réservation :\n• Offre : ${title}\n• Tarif indicatif : ${priceText}\n• Nom : ${name}\n• Places : ${seats}\n• Date souhaitée : ${date}`;
-
-      return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-    }
-
-    function render() {
-      const t = TEXTS[state.lang];
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = t.dir;
-
-      document.getElementById("brand-name").textContent = state.lang === "ar" ? CONFIG.brandAr : CONFIG.brandFr;
-      document.getElementById("nav-summer").textContent = t.navSummer;
-      document.getElementById("nav-promise").textContent = t.navPromise;
-      document.getElementById("nav-boat").textContent = t.navBoat;
-      document.getElementById("nav-offers").textContent = t.navOffers;
-      document.getElementById("nav-oran").textContent = t.navOran;
-
-      document.getElementById("hero-pill").textContent = t.heroPill;
-      document.getElementById("hero-title").textContent = t.heroTitle;
-      document.getElementById("hero-tagline").textContent = t.heroTagline;
-      document.getElementById("hero-sub").textContent = t.heroSub;
-      document.getElementById("hero-cta-book").textContent = t.ctaBook;
-      document.getElementById("hero-cta-summer").textContent = t.ctaSummer;
-
-      document.getElementById("summer-badge").textContent = t.summerBadge;
-      document.getElementById("summer-title").textContent = t.summerTitle;
-      document.getElementById("summer-desc").textContent = t.summerDesc;
-      document.getElementById("summer-tags").innerHTML = SUMMER_TAGS[state.lang]
-        .map((tag) => `<span class="summer-tag">${tag}</span>`)
-        .join("");
-
-      document.getElementById("promise-heading").textContent = t.promiseHeading;
-      document.getElementById("promise-grid").innerHTML = PROMISES[state.lang]
-        .map((p) => `<div class="promise-card"><h3>${p.title}</h3><p>${p.desc}</p></div>`)
-        .join("");
-
-      document.getElementById("boat-title").textContent = t.boatTitle;
-      document.getElementById("boat-desc").textContent = t.boatDesc;
-      const boatWa = document.getElementById("boat-wa-btn");
-      boatWa.textContent = t.boatWa;
-      boatWa.href = buildDetailedWhatsapp(t.boatTitle, "-", "-", "-", "-");
-
-      document.getElementById("specs-grid").innerHTML = SPECS[state.lang]
-        .map((s) => `<div class="spec-chip">${s}</div>`)
-        .join("");
-
-      document.getElementById("offers-heading").textContent = t.offersHeading;
-      document.getElementById("oran-heading").textContent = t.oranHeading;
-      document.getElementById("footer-text").textContent = t.footer;
-
-      const filtersEl = document.getElementById("filters");
-      filtersEl.innerHTML = "";
-      Object.entries(t.filters).forEach(([key, label]) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "filter-btn" + (state.category === key ? " active" : "");
-        btn.textContent = label;
-        btn.addEventListener("click", () => {
-          state.category = key;
-          render();
-        });
-        filtersEl.appendChild(btn);
-      });
-
-      const gridEl = document.getElementById("offers-grid");
-      gridEl.innerHTML = "";
-      OFFERS.filter((item) => state.category === "all" || item.category === state.category).forEach((offer) => {
-        const title = state.lang === "ar" ? offer.titleAr : offer.titleFr;
-        const priceText = `${fmtPrice(offer.priceDzd)} / ${state.lang === "ar" ? offer.unitAr : offer.unitFr}`;
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <img class="card-img" src="${offer.image}" alt="${title}" loading="lazy" />
-          <div class="card-body">
-            <div>
-              <span class="badge">${state.lang === "ar" ? offer.badgeAr : offer.badgeFr}</span>
-              <h3 class="card-title">${title}</h3>
-              <div class="card-meta">${state.lang === "ar" ? offer.metaAr : offer.metaFr}</div>
-              <p class="card-desc">${state.lang === "ar" ? offer.descAr : offer.descFr}</p>
-            </div>
-            <div>
-              <div class="price-box">
-                <span class="price">${fmtPrice(offer.priceDzd)}</span>
-                <span class="unit"> / ${state.lang === "ar" ? offer.unitAr : offer.unitFr}</span>
-              </div>
-              <div class="mini-form">
-                <input type="text" class="full inp-name" placeholder="${t.namePh}" />
-                <input type="number" min="1" max="11" class="inp-seats" placeholder="${t.seatsPh}" />
-                <input type="date" class="inp-date" aria-label="${t.datePh}" />
-              </div>
-              <button type="button" class="btn-book">${t.bookBtn}</button>
-            </div>
-          </div>
-        `;
-
-        card.querySelector(".btn-book").addEventListener("click", () => {
-          const nameVal = card.querySelector(".inp-name").value;
-          const seatsVal = card.querySelector(".inp-seats").value;
-          const dateVal = card.querySelector(".inp-date").value;
-          const url = buildDetailedWhatsapp(title, priceText, nameVal, seatsVal, dateVal);
-          window.open(url, "_blank", "noopener,noreferrer");
-        });
-
-        gridEl.appendChild(card);
-      });
-
-      const oranEl = document.getElementById("oran-grid");
-      oranEl.innerHTML = "";
-      ORAN_SCENES.forEach((sc) => {
-        const div = document.createElement("div");
-        div.className = "gallery-card";
-        div.innerHTML = `
-          <img src="${sc.image}" alt="${state.lang === "ar" ? sc.capAr : sc.capFr}" loading="lazy" />
-          <div class="gallery-label">${state.lang === "ar" ? sc.capAr : sc.capFr}</div>
-        `;
-        oranEl.appendChild(div);
-      });
-    }
-
-    document.getElementById("lang-select").addEventListener("change", (e) => {
-      state.lang = e.target.value;
-      render();
-    });
-
-    document.getElementById("curr-select").addEventListener("change", (e) => {
-      state.currency = e.target.value;
-      render();
-    });
-
-    render();
-  </script>
-</body>
-</html>
+      ar: {
+        dir: "rtl",
+        navBoat: "القارب والمزايا",
+        navOffers: "الحجز الفردي والجماعي",
+        navOran: "صور الرحلات والساحل",
+        heroPill: "الشريط الساحلي الوهراني",
+        heroTitle: "رحلات بحرية وحفلات على متن قارب النزهة",
+        heroSub: "احجز مكانك الفردي أو نظّم رحلة جماعية وحفلة بحرية مميزة بين سواحل وهران، على متن قارب مريح بطول 6.70 متر و11 مقعدًا فاخرًا.",
+        ctaBook: "احجز رحلتك الآن",
+        ctaOran: "شاهد صور الساحل
