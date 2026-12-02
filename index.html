@@ -1,802 +1,1545 @@
 <!DOCTYPE html>
-<html lang="dz" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوشطر للسياحة البحرية — رحلات وحفلات بحرية وهران</title>
+  <title>Blue Wave Nautique — وهران للترفيه البحري | رحلات بحرية وكراء القوارب في وهران</title>
+
+  <!-- Google Fonts: Cairo & Tajawal for clean Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#051324',
+              900: '#081d36',
+              800: '#0f2d52',
+              700: '#18406e',
+            },
+            teal: {
+              600: '#0d7377',
+              500: '#14919b',
+              400: '#2ab3bd',
+              100: '#e3f6f7',
+            },
+            sand: {
+              50: '#fbf9f5',
+              100: '#f5efe4',
+              200: '#e8decb',
+              300: '#d6c6aa',
+            }
+          },
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            display: ['Cairo', 'sans-serif'],
+          },
+          boxShadow: {
+            'coastal': '0 14px 34px -10px rgba(8, 29, 54, 0.14)',
+            'coastal-lg': '0 22px 48px -12px rgba(8, 29, 54, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #f1f8fc;
-      --card: #ffffff;
-      --ink: #08233b;
-      --muted: #4b677e;
-      --ocean: #056da3;
-      --ocean-deep: #034366;
-      --sand: #e6f4fb;
-      --border: #cfe4f1;
-      --wa: #0e7c58;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    }
-
     html {
       scroll-behavior: smooth;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
     }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.7;
+      background-color: #fbf9f5;
+      color: #081d36;
+      overflow-x: hidden;
     }
 
-    header {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      padding: 13px 20px;
+    /* Subtle Mediterranean wave pattern overlay */
+    .wave-pattern {
+      background-image: radial-gradient(rgba(20, 145, 155, 0.12) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
     }
 
-    .nav {
-      max-width: 1220px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      font-size: 1.18rem;
-      font-weight: 900;
-      color: var(--ocean-deep);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .nav-links a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .nav-links a:hover {
-      color: var(--ocean);
-    }
-
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    select,
-    button,
-    input {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    input:focus,
-    select:focus {
-      outline: none;
-      border-color: var(--ocean);
-    }
-
-    .hero {
-      min-height: 510px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #ffffff;
-      padding: 70px 20px;
-      background:
-        linear-gradient(180deg, rgba(3, 52, 82, 0.62), rgba(5, 109, 163, 0.70)),
-        url("images/cove-boats.jpg") center/cover no-repeat;
-    }
-
-    .hero-box {
-      max-width: 840px;
-    }
-
-    .hero-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      padding: 5px 15px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.75rem, 4vw, 2.65rem);
-      font-weight: 900;
-      margin-bottom: 14px;
-    }
-
-    .hero p {
-      font-size: 1.04rem;
-      opacity: 0.97;
-      margin-bottom: 24px;
-    }
-
-    .hero-btns {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: #ffffff;
-      color: var(--ocean-deep);
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
-    .sec-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .sec-head h2 {
-      font-size: 1.42rem;
-      font-weight: 900;
-      color: var(--ocean-deep);
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn.active {
-      background: var(--ocean);
-      color: #ffffff;
-      border-color: var(--ocean);
-    }
-
-    .vibe-grid {
+    /* Accordion smooth transition */
+    .accordion-content {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 40px;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
     }
-
-    .vibe-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 6px 18px rgba(8, 35, 59, 0.04);
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
     }
-
-    .vibe-card h3 {
-      font-size: 1.04rem;
-      color: var(--ocean-deep);
-      margin-bottom: 6px;
-      font-weight: 800;
-    }
-
-    .vibe-card p {
-      font-size: 0.91rem;
-      color: var(--muted);
-    }
-
-    .boat-showcase {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+    .accordion-inner {
       overflow: hidden;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      box-shadow: 0 10px 28px rgba(8, 35, 59, 0.06);
-      margin-bottom: 44px;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
     }
 
-    .boat-img-wrap img {
-      width: 100%;
-      height: 100%;
-      min-height: 290px;
-      object-fit: cover;
-      display: block;
-      background: var(--sand);
+    /* Modal/Drawer animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    .boat-details {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .boat-details h3 {
-      font-size: 1.35rem;
-      color: var(--ocean-deep);
-      margin-bottom: 10px;
-      font-weight: 900;
-    }
-
-    .boat-details p {
-      color: var(--muted);
-      margin-bottom: 16px;
-      font-size: 0.96rem;
-    }
-
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .spec-chip {
-      background: var(--sand);
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--ocean-deep);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 8px 20px rgba(8, 35, 59, 0.05);
-    }
-
-    .card-img {
-      width: 100%;
-      height: 195px;
-      object-fit: cover;
-      display: block;
-      background: var(--sand);
-    }
-
-    .card-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--sand);
-      color: var(--ocean-deep);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 9px;
-    }
-
-    .card-title {
-      font-size: 1.08rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .card-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 9px;
-      font-weight: 600;
-    }
-
-    .card-desc {
-      font-size: 0.91rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .price-box {
-      border-top: 1px solid var(--border);
-      padding-top: 11px;
-      margin-bottom: 12px;
-    }
-
-    .price {
-      font-size: 1.18rem;
-      font-weight: 900;
-      color: var(--ocean-deep);
-    }
-
-    .unit {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .quick-book {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-
-    .quick-book .full {
-      grid-column: 1 / -1;
-    }
-
-    .quick-book input {
-      width: 100%;
-      padding: 7px 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .btn-book {
-      display: block;
-      width: 100%;
-      border: none;
-      text-align: center;
-      text-decoration: none;
-      background: var(--wa);
-      color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    .btn-book:hover {
-      opacity: 0.92;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .gallery-card {
-      position: relative;
-      height: 235px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--card);
-    }
-
-    .gallery-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .gallery-card:hover img {
-      transform: scale(1.04);
-    }
-
-    .gallery-label {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      padding: 12px 14px;
-      background: linear-gradient(transparent, rgba(3, 34, 56, 0.88));
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    footer {
-      margin-top: 48px;
-      background: var(--ocean-deep);
-      color: #e2f1fa;
-      text-align: center;
-      padding: 26px 20px;
-      font-size: 0.9rem;
+    .modal-enter {
+      animation: fadeIn 0.25s ease forwards;
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="nav">
-      <a href="#" class="brand" id="brand-name">⚓ بوشطر للسياحة البحرية</a>
-      <nav class="nav-links">
-        <a href="#boat-section" id="nav-boat">القارب والمزايا</a>
-        <a href="#offers-section" id="nav-offers">الحجز الفردي والجماعي</a>
-        <a href="#oran-gallery" id="nav-oran">صور الرحلات والساحل</a>
-      </nav>
-      <div class="controls">
-        <select id="lang-select" aria-label="Language">
-          <option value="dz">الدارجة الجزائرية</option>
-          <option value="ar">العربية</option>
-          <option value="fr">Français</option>
-        </select>
-        <select id="curr-select" aria-label="Currency">
-          <option value="DZD">DZD (د.ج)</option>
-          <option value="EUR">EUR (€)</option>
-        </select>
+<body class="bg-sand-50 text-navy-900 antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- Top Announcement / Maritime Weather Notice Bar -->
+  <div class="bg-navy-950 text-sand-100 text-xs sm:text-sm py-2 px-4 border-b border-navy-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-teal-400"></span>
+        <span>رحلات بحرية وكراء قوارب وصيد ترفيهي بساحل وهران (عين الترك، المرسى الكبير، كوراليس)</span>
+      </div>
+      <div class="flex items-center gap-4 text-sand-200">
+        <a href="tel:+213658900112" class="hover:text-teal-400 transition font-medium" dir="ltr">+213 658 900 112</a>
+        <span class="hidden sm:inline text-navy-700">|</span>
+        <span class="hidden sm:inline text-teal-400 font-medium">تأكيد الحجز حسب حالة البحر والطقس</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header id="navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sand-200 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-navy-900 to-teal-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <!-- Anchor & Wave SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="2.5" />
+              <line x1="12" y1="7.5" x2="12" y2="20" />
+              <line x1="8.5" y1="11" x2="15.5" y2="11" />
+              <path d="M5 14a7 7 0 0 0 14 0" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-extrabold text-base sm:text-lg text-navy-950 tracking-tight">Blue Wave Nautique</span>
+            </div>
+            <p class="text-xs text-teal-600 font-semibold">وهران للترفيه البحري</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-navy-800">
+          <a href="#trips-section" class="hover:text-teal-600 transition py-2">العروض والرحلات</a>
+          <a href="#safety-section" class="hover:text-teal-600 transition py-2">السلامة والجودة</a>
+          <a href="#routes-section" class="hover:text-teal-600 transition py-2">المسارات والتجربة</a>
+          <a href="#faq-section" class="hover:text-teal-600 transition py-2">الأسئلة الشائعة</a>
+          <a href="#contact-section" class="hover:text-teal-600 transition py-2">تواصل معنا</a>
+        </nav>
+
+        <!-- Primary Action + Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openBookingModal()"
+            class="bg-teal-600 hover:bg-teal-500 active:bg-teal-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl shadow-sm hover:shadow transition cursor-pointer"
+          >
+            احجز رحلتك البحرية
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="فتح القائمة"
+            aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl border border-sand-200 text-navy-900 hover:bg-sand-100 transition"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-sand-200 px-4 py-4 space-y-2 shadow-lg">
+      <a href="#trips-section" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-sand-100">العروض والرحلات</a>
+      <a href="#safety-section" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-sand-100">السلامة والجودة</a>
+      <a href="#routes-section" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-sand-100">المسارات والتجربة</a>
+      <a href="#faq-section" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-sand-100">الأسئلة الشائعة</a>
+      <a href="#contact-section" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-sand-100">تواصل معنا</a>
+      <div class="pt-2 border-t border-sand-200 flex items-center justify-between text-xs text-navy-700 px-2">
+        <span>هاتف / واتساب:</span>
+        <a href="https://wa.me/213658900112" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-600" dir="ltr">+213 658 900 112</a>
       </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-box">
-      <span class="hero-pill" id="hero-pill">الشريط الساحلي الوهراني</span>
-      <h1 id="hero-title">رحلات بحرية وحفلات على متن قارب النزهة</h1>
-      <p id="hero-sub">
-        احجز مكانك الفردي أو نظّم رحلة جماعية وحفلة بحرية مميزة سواحل وهران، على متن قارب مريح بطول 6.70 متر و11 مقعدًا فاخرًا.
-      </p>
-      <div class="hero-btns">
-        <a href="#offers-section" class="btn-primary" id="hero-cta-book">احجز رحلتك الآن</a>
-        <a href="#oran-gallery" class="btn-ghost" id="hero-cta-oran">شاهد صور الساحل</a>
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-teal-900 text-white pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+      <!-- Decorative SVG Mediterranean Waves -->
+      <div class="pointer-events-none absolute inset-0 opacity-15">
+        <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 700" fill="none">
+          <path d="M0 490 C 320 420, 620 560, 960 480 C 1180 430, 1330 470, 1440 500 L 1440 700 L 0 700 Z" fill="#2ab3bd" />
+          <path d="M0 550 C 360 610, 720 470, 1080 540 C 1250 570, 1360 550, 1440 530 L 1440 700 L 0 700 Z" fill="#14919b" />
+        </svg>
       </div>
-    </div>
-  </section>
 
-  <main class="container">
-    <section id="vibe-section">
-      <div class="sec-head">
-        <h2 id="vibe-heading">علاش الناس تخير تطلع معانا في البحر؟</h2>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Value Proposition (RTL Right Side on Desktop) -->
+          <div class="lg:col-span-7 space-y-6 text-right">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm text-sand-100">
+              <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+              <span>ساحل وهران المتوسطي • عين الترك • المرسى الكبير • كوراليس</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] font-extrabold leading-tight tracking-tight text-white">
+              اكتشف متعة البحر في وهران مع
+              <span class="block text-teal-400 mt-1">Blue Wave Nautique — وهران للترفيه البحري</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-sand-100/90 leading-relaxed max-w-2xl">
+              نقدم لكم نزهات بحرية منظمة، كراء قوارب للعائلات والأصدقاء، ورحلات صيد ترفيهي على امتداد السواحل والخلجان القريبة من عين الترك والمرسى الكبير وكوراليس، مع التزام كامل بمعايير السلامة البحرية ومتابعة أحوال الطقس قبل كل إبحار.
+            </p>
+
+            <!-- Primary CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="inline-flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 text-navy-950 font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-lg shadow-teal-950/40 transition transform hover:-translate-y-0.5 cursor-pointer"
+              >
+                <span>احجز رحلتك البحرية</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <a
+                href="#trips-section"
+                class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/25 text-white font-bold text-sm sm:text-base px-7 py-4 rounded-2xl backdrop-blur-sm transition"
+              >
+                <span>استكشف العروض والرحلات</span>
+              </a>
+            </div>
+
+            <!-- Key Highlights Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-white/15 text-sm">
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                <p class="font-bold text-teal-400">نزهات وجولات ساحلية</p>
+                <p class="text-xs text-sand-200 mt-0.5">صباحية، بعد الزوال، وغروب الشمس</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                <p class="font-bold text-teal-400">كراء قوارب ومجموعات</p>
+                <p class="text-xs text-sand-200 mt-0.5">مناسب للعائلات والمناسبات الخاصة</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                <p class="font-bold text-teal-400">صيد ترفيهي منظم</p>
+                <p class="text-xs text-sand-200 mt-0.5">مواقع مختارة وتجهيزات أساسية</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Showcase Card (Coastal Maritime Illustration & Quick Booking Summary) -->
+          <div class="lg:col-span-5">
+            <div class="bg-white text-navy-900 rounded-3xl p-5 sm:p-6 shadow-coastal-lg border border-sand-200">
+              <!-- Stylized Coastal Scene SVG -->
+              <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-sky-900 via-teal-700 to-navy-900 h-56 sm:h-64 flex items-end p-4 text-white">
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 500 280" preserveAspectRatio="none" fill="none">
+                  <!-- Warm Sun -->
+                  <circle cx="395" cy="68" r="28" fill="#fcd34d" opacity="0.9" />
+                  <!-- Distant Coastal Headland (Oran / Mers El Kebir / Cap Falcon inspired silhouette) -->
+                  <path d="M0 155 Q 95 110, 195 148 T 390 142 L 500 152 L 500 280 L 0 280 Z" fill="#0b2847" />
+                  <path d="M0 172 Q 130 148, 260 170 T 500 165 L 500 280 L 0 280 Z" fill="#0d7377" />
+                  <!-- Leisure Boat Silhouette -->
+                  <path d="M150 162 L 255 162 L 238 178 L 166 178 Z" fill="#fbf9f5" />
+                  <path d="M192 162 L 192 134 L 224 162 Z" fill="#e8decb" />
+                  <!-- Sea Ripples -->
+                  <path d="M40 205 Q 110 196, 180 205 T 320 205 T 465 205" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+                  <path d="M75 232 Q 160 223, 245 232 T 420 232" stroke="#5eead4" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+                </svg>
+
+                <div class="relative z-10 w-full flex items-center justify-between gap-2 bg-navy-950/75 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5">
+                  <div>
+                    <p class="text-[11px] text-teal-300 font-semibold">نقاط الانطلاق بساحل وهران</p>
+                    <p class="text-xs sm:text-sm font-bold text-white">عين الترك • المرسى الكبير • كوراليس</p>
+                  </div>
+                  <span class="bg-teal-500/20 border border-teal-400/40 text-teal-200 text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">
+                    متاح للحجز
+                  </span>
+                </div>
+              </div>
+
+              <!-- Quick Booking Preview Details -->
+              <div class="mt-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+                  <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-navy-950">تخطيط سريع لرحلتك</h2>
+                    <p class="text-xs text-navy-700">اختر نوع الرحلة أو القارب وحدد الموعد المناسب</p>
+                  </div>
+                  <span class="text-xs font-bold bg-sand-100 text-navy-800 px-3 py-1 rounded-full border border-sand-200">
+                    وهران، الجزائر
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                  <div class="bg-sand-50 border border-sand-200 rounded-xl p-3">
+                    <span class="text-navy-700 block text-xs">الفترات المتاحة</span>
+                    <span class="font-bold text-navy-950">صباح • ظهر • غروب</span>
+                  </div>
+                  <div class="bg-sand-50 border border-sand-200 rounded-xl p-3">
+                    <span class="text-navy-700 block text-xs">التواصل المباشر</span>
+                    <span class="font-bold text-teal-600" dir="ltr">0658 900 112</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="openBookingModal('جولة خليج عين الترك والمرسى الكبير')"
+                  class="w-full py-3.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>بدء طلب حجز فوري</span>
+                  <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="vibe-grid" id="vibe-grid"></div>
     </section>
 
-    <section id="boat-section" class="boat-showcase">
-      <div class="boat-img-wrap">
-        <img src="images/boat-670.jpg" alt="قارب النزهة 6.70 متر — بوشطر للسياحة البحرية" />
-      </div>
-      <div class="boat-details">
-        <h3 id="boat-title">قارب نزهة عصري بطول 6.70 متر — راحة وأناقة في البحر</h3>
-        <p id="boat-desc">
-          مصمم للنزهات السياحية والحفلات الخاصة والرحلات البحرية الممتعة بلمسات فاخرة تمنحك وضيوفك تجربة بحرية لا تُنسى.
-        </p>
-        <div class="specs-grid" id="specs-grid"></div>
-        <a id="boat-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-book">
-          تواصل واحجز عبر واتساب
-        </a>
+    <!-- 2. INTERACTIVE TRIPS & RENTALS SHOWCASE -->
+    <section id="trips-section" class="py-16 sm:py-24 wave-pattern">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Heading -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl space-y-2">
+            <span class="inline-block text-xs sm:text-sm font-bold text-teal-600 bg-teal-100/80 px-3.5 py-1 rounded-full">
+              العروض والرحلات البحرية
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950">
+              رحلات بحرية، كراء قوارب، وصيد ترفيهي في وهران
+            </h2>
+            <p class="text-sm sm:text-base text-navy-700 leading-relaxed">
+              تصفح باقاتنا المتنوعة المصممة للرحلات العائلية، النزهات الساحلية، وهواة الصيد الترفيهي، مع إمكانية تخصيص التاريخ والفترة الزمنية وعدد المرافقين.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="category-tabs" role="tablist" aria-label="تصنيف العروض والرحلات" class="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-sand-200 shadow-sm self-start">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-category="الكل"
+              class="filter-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition cursor-pointer"
+            >
+              الكل
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-category="رحلات بحرية وجولات"
+              class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-navy-800 hover:bg-sand-100 transition cursor-pointer"
+            >
+              رحلات بحرية وجولات
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-category="كراء القوارب"
+              class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-navy-800 hover:bg-sand-100 transition cursor-pointer"
+            >
+              كراء القوارب
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-category="صيد ترفيهي"
+              class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-navy-800 hover:bg-sand-100 transition cursor-pointer"
+            >
+              صيد ترفيهي
+            </button>
+          </div>
+        </div>
+
+        <!-- Trips & Rentals Cards Grid (Populated via JS) -->
+        <div id="trips-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Cards rendered dynamically -->
+        </div>
       </div>
     </section>
 
-    <section id="offers-section">
-      <div class="sec-head">
-        <h2 id="offers-heading">عروض الحجز الفردي والرحلات الجماعية والحفلات</h2>
-        <div class="filters" id="filters"></div>
+    <!-- 3. SAFETY & QUALITY SECTION -->
+    <section id="safety-section" class="py-16 sm:py-24 bg-white border-y border-sand-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column: Intro & Operational Guidelines -->
+          <div class="lg:col-span-5 space-y-5">
+            <span class="inline-block text-xs sm:text-sm font-bold text-teal-600 bg-teal-100/80 px-3.5 py-1 rounded-full">
+              السلامة والجودة البحرية
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950 leading-snug">
+              إبحار آمن ومنظم يضع سلامة الركاب في المقام الأول
+            </h2>
+            <p class="text-sm sm:text-base text-navy-700 leading-relaxed">
+              نلتزم في <strong class="text-navy-950">Blue Wave Nautique</strong> بتشغيل منظم ومطابق للضوابط البحرية المعتمدة، مع فحص مسبق للمعدات ومتابعة مستمرة لحالة البحر والرياح قبل الانطلاق من نقاط الساحل الوهراني.
+            </p>
+
+            <!-- Operational Guidelines Card -->
+            <div class="bg-sand-50 border border-sand-200 rounded-2xl p-5 space-y-3">
+              <h3 class="text-base font-extrabold text-navy-950 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                <span>إرشادات التشغيل الأساسية على متن القارب</span>
+              </h3>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-navy-800 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-600 font-bold mt-0.5">•</span>
+                  <span>الالتزام بالسعة القصوى المحددة لكل قارب أو رحلة وعدم تجاوز عدد الركاب المقرر.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-600 font-bold mt-0.5">•</span>
+                  <span>ارتداء سترات النجاة عند الصعود أو عند تغير حالة البحر ووفق توجيهات الطاقم.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-600 font-bold mt-0.5">•</span>
+                  <span>تأجيل أو إعادة جدولة الرحلة تلقائياً في حال عدم ملاءمة حالة الطقس أو ارتفاع الموج لضمان سلامتكم.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-600 font-bold mt-0.5">•</span>
+                  <span>الحفاظ على نظافة البحر والخلجان وعدم رمي أي مخلفات في المياه الساحلية.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: 6 Safety & Quality Pillars Grid -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Pillar 1 -->
+            <div class="bg-sand-50/70 hover:bg-sand-50 border border-sand-200 rounded-2xl p-5 transition shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-950 mb-1.5">تشغيل مرخص ومنظم</h3>
+              <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">
+                عمليات إبحار وتأجير تخضع للتنظيم البحري والالتزام بإجراءات الفحص والصيانة الدورية للقوارب والمحركات.
+              </p>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="bg-sand-50/70 hover:bg-sand-50 border border-sand-200 rounded-2xl p-5 transition shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-950 mb-1.5">سترات ومعدات نجاة</h3>
+              <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">
+                توفير سترات نجاة بمقاسات مناسبة للكبار والأطفال إضافة إلى عوامات ومعدات السلامة الأساسية على متن كل قارب.
+              </p>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="bg-sand-50/70 hover:bg-sand-50 border border-sand-200 rounded-2xl p-5 transition shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-950 mb-1.5">اتصال بحري VHF</h3>
+              <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">
+                اعتماد أجهزة اتصال بحرية VHF وقنوات متابعة لضمان التواصل الفعال والمستمر أثناء التواجد في عرض الساحل.
+              </p>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="bg-sand-50/70 hover:bg-sand-50 border border-sand-200 rounded-2xl p-5 transition shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-950 mb-1.5">ملاحة وتحديد موقع GPS</h3>
+              <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">
+                تجهيز القوارب بأنظمة ملاحة GPS لتتبع المسارات الساحلية بدقة وتحديد نقاط التوقف ومواقع الصيد الترفيهي.
+              </p>
+            </div>
+
+            <!-- Pillar 5 -->
+            <div class="bg-sand-50/70 hover:bg-sand-50 border border-sand-200 rounded-2xl p-5 transition shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-950 mb-1.5">مراقبة الطقس وحالة البحر</h3>
+              <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">
+                مراجعة نشرات الرياح وحالة البحر بشكل دوري قبل الإبحار، مع مرونة في تعديل المواعيد عند تغير الظروف الجوية.
+              </p>
+            </div>
+
+            <!-- Pillar 6 -->
+            <div class="bg-sand-50/70 hover:bg-sand-50 border border-sand-200 rounded-2xl p-5 transition shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-950 mb-1.5">طاقم مطلع على الساحل</h3>
+              <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">
+                قيادة ومرافقة من طواقم تعرف طبيعة السواحل والخلجان القريبة من وهران وتشرح تعليمات السلامة بوضوح قبل التحرك.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="grid" id="offers-grid"></div>
     </section>
 
-    <section id="oran-gallery" style="margin-top: 46px;">
-      <div class="sec-head">
-        <h2 id="oran-heading">صور حقيقية من رحلاتنا وسواحل وهران</h2>
+    <!-- 4. ORAN COASTAL ROUTES & EXPERIENCE + FAQ ACCORDION -->
+    <section id="routes-section" class="py-16 sm:py-24 wave-pattern">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Coastal Routes Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <span class="inline-block text-xs sm:text-sm font-bold text-teal-600 bg-teal-100/80 px-3.5 py-1 rounded-full">
+            المسارات الساحلية والتجربة في وهران
+          </span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950">
+            إطلالات وخلجان ساحلية مميزة على امتداد سواحل وهران
+          </h2>
+          <p class="text-sm sm:text-base text-navy-700 leading-relaxed">
+            تُحدد مسارات الإبحار ونقاط التوقف حسب نوع الرحلة المختارة وحالة البحر في يوم الإبحار، مع التركيز على تجربة هادئة وممتعة للعائلات والمجموعات.
+          </p>
+        </div>
+
+        <!-- Coastal Zones Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <!-- Route 1: Ain El Turk -->
+          <div class="bg-white rounded-3xl p-6 border border-sand-200 shadow-coastal flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-teal-700 bg-teal-100 px-3 py-1 rounded-full">القطاع الغربي القريب</span>
+                <span class="text-xs text-navy-700 font-semibold">نزهات وكراء</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy-950">عين الترك والخلجان المجاورة</h3>
+              <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">
+                نقطة انطلاق حيوية ومناسبة للنزهات العائلية والرحلات الساحلية القصيرة والمتوسطة، مع إطلالات بحرية مفتوحة وفرص للتوقف الهادئ عندما يسمح البحر بذلك.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-sand-200 flex items-center justify-between text-xs text-navy-800 font-semibold">
+              <span>مناسب للعائلات والأصدقاء</span>
+              <button type="button" onclick="openBookingModal('جولة خليج عين الترك والمرسى الكبير')" class="text-teal-600 hover:text-teal-500 font-bold cursor-pointer">
+                احجز هذا المسار ←
+              </button>
+            </div>
+          </div>
+
+          <!-- Route 2: Mers El Kebir -->
+          <div class="bg-white rounded-3xl p-6 border border-sand-200 shadow-coastal flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-navy-900 bg-sand-100 px-3 py-1 rounded-full border border-sand-200">ساحل تاريخي وطبيعي</span>
+                <span class="text-xs text-navy-700 font-semibold">جولات الغروب والبحر</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy-950">المرسى الكبير والواجهات الصخرية</h3>
+              <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">
+                تجربة بحرية تجمع بين زرقة المتوسط والمنحدرات الساحلية المميزة للمنطقة، وتُعد من الأوقات المحببة لرحلات ما بعد الظهيرة ومشاهدة الغروب من عرض البحر.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-sand-200 flex items-center justify-between text-xs text-navy-800 font-semibold">
+              <span>إطلالات بحرية مميزة</span>
+              <button type="button" onclick="openBookingModal('نزهة غروب الشمس قبالة المرسى الكبير')" class="text-teal-600 hover:text-teal-500 font-bold cursor-pointer">
+                احجز هذا المسار ←
+              </button>
+            </div>
+          </div>
+
+          <!-- Route 3: Corales & Coastal Coves -->
+          <div class="bg-white rounded-3xl p-6 border border-sand-200 shadow-coastal flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-teal-700 bg-teal-100 px-3 py-1 rounded-full">استكشاف وصيد ترفيهي</span>
+                <span class="text-xs text-navy-700 font-semibold">حسب حالة البحر</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy-950">كوراليس والخلجان الساحلية</h3>
+              <p class="text-xs sm:text-sm text-navy-700 leading-relaxed">
+                مسارات تستهدف الخلجان والنقاط الساحلية القريبة من وهران للباحثين عن الهدوء أو الصيد الترفيهي، مع اختيار الموقع الفعلي وفق اتجاه الرياح وصفاء المياه يوم الرحلة.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-sand-200 flex items-center justify-between text-xs text-navy-800 font-semibold">
+              <span>تحديد المسار يوم الإبحار</span>
+              <button type="button" onclick="openBookingModal('رحلة صيد ترفيهي ساحلية بوهران')" class="text-teal-600 hover:text-teal-500 font-bold cursor-pointer">
+                احجز هذا المسار ←
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <div id="faq-section" class="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-sand-200 shadow-coastal">
+          <div class="mb-8 space-y-2">
+            <span class="inline-block text-xs sm:text-sm font-bold text-teal-600 bg-teal-100/80 px-3.5 py-1 rounded-full">
+              الأسئلة الشائعة
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">
+              كل ما تحتاج معرفته قبل الحجز والإبحار
+            </h2>
+            <p class="text-xs sm:text-sm text-navy-700">
+              إجابات عملية حول قواعد الحجز، تعديل المواعيد بسبب الطقس، حجم المجموعات، وما يُنصح بإحضاره معكم.
+            </p>
+          </div>
+
+          <div id="faq-list" class="divide-y divide-sand-200">
+            <!-- FAQ 1 -->
+            <div class="accordion-item open py-4">
+              <button
+                type="button"
+                aria-expanded="true"
+                class="accordion-trigger w-full flex items-center justify-between gap-4 text-right font-bold text-sm sm:text-base text-navy-950 hover:text-teal-600 transition cursor-pointer"
+              >
+                <span>كيف يتم الحجز وتأكيد الموعد؟</span>
+                <svg class="accordion-chevron w-5 h-5 text-teal-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <p class="pt-3 text-xs sm:text-sm text-navy-700 leading-relaxed">
+                    يمكنك اختيار العرض أو القارب المناسب والضغط على «احجز رحلتك البحرية» لتحديد التاريخ والفترة الزمنية وعدد المرافقين، أو التواصل مباشرة عبر الهاتف أو واتساب على الرقم <span class="font-bold text-navy-950" dir="ltr">+213 658 900 112</span>. يتم تأكيد الحجز النهائي حسب توفر القارب وحالة البحر المتوقعة في الموعد المختار.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="accordion-item py-4">
+              <button
+                type="button"
+                aria-expanded="false"
+                class="accordion-trigger w-full flex items-center justify-between gap-4 text-right font-bold text-sm sm:text-base text-navy-950 hover:text-teal-600 transition cursor-pointer"
+              >
+                <span>ماذا يحدث في حال سوء الأحوال الجوية أو اضطراب البحر؟</span>
+                <svg class="accordion-chevron w-5 h-5 text-teal-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <p class="pt-3 text-xs sm:text-sm text-navy-700 leading-relaxed">
+                    سلامتكم أولوية قصوى. إذا كانت سرعة الرياح أو حالة الموج غير ملائمة للإبحار الآمن، نتواصل معكم مسبقاً لإعادة جدولة الرحلة إلى موعد آخر مناسب أو تعديل خطة الإبحار وفق شروط السلامة المعتمدة.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="accordion-item py-4">
+              <button
+                type="button"
+                aria-expanded="false"
+                class="accordion-trigger w-full flex items-center justify-between gap-4 text-right font-bold text-sm sm:text-base text-navy-950 hover:text-teal-600 transition cursor-pointer"
+              >
+                <span>ما هي أحجام المجموعات المناسبة وهل توجد رحلات عائلية؟</span>
+                <svg class="accordion-chevron w-5 h-5 text-teal-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <p class="pt-3 text-xs sm:text-sm text-navy-700 leading-relaxed">
+                    تختلف السعة القصوى من عرض لآخر (عادة بين 4 و12 شخصاً حسب نوع القارب أو الباقة). جميع جولات النزهة وكراء القوارب مناسبة للعائلات والأصدقاء، ويُرجى إبلاغنا بوجود أطفال مسبقاً لتجهيز سترات النجاة بالمقاسات الملائمة.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="accordion-item py-4">
+              <button
+                type="button"
+                aria-expanded="false"
+                class="accordion-trigger w-full flex items-center justify-between gap-4 text-right font-bold text-sm sm:text-base text-navy-950 hover:text-teal-600 transition cursor-pointer"
+              >
+                <span>ماذا يُنصح بإحضاره معنا أثناء الرحلة البحرية؟</span>
+                <svg class="accordion-chevron w-5 h-5 text-teal-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <p class="pt-3 text-xs sm:text-sm text-navy-700 leading-relaxed">
+                    ننصح بإحضار قبعة واقية من الشمس، نظارات شمسية، واقي شمس، ملابس مريحة وأحذية خفيفة غير قابلة للانزلاق، إضافة إلى مياه الشرب والوجبات الخفيفة. وفي رحلات الصيد الترفيهي يمكنكم إحضار معداتكم الشخصية أو التنسيق معنا حول التجهيزات المتوفرة.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="gallery-grid" id="oran-grid"></div>
+    </section>
+
+    <!-- 5. CONTACT & DIRECT INQUIRY SECTION -->
+    <section id="contact-section" class="py-16 sm:py-24 bg-white border-t border-sand-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Contact Details Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="inline-block text-xs sm:text-sm font-bold text-teal-600 bg-teal-100/80 px-3.5 py-1 rounded-full">
+              تواصل واستفسار مباشر
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-950">
+              تواصل مع Blue Wave Nautique في وهران
+            </h2>
+            <p class="text-sm sm:text-base text-navy-700 leading-relaxed">
+              هل ترغب في الاستفسار عن توفر قارب في تاريخ محدد، أو تنظيم نزهة عائلية أو رحلة صيد ترفيهي بساحل وهران؟ راسلنا عبر النموذج أو تواصل مباشرة عبر الهاتف أو واتساب أو البريد الإلكتروني.
+            </p>
+
+            <div class="space-y-4">
+              <!-- Phone / WhatsApp -->
+              <div class="flex items-start gap-4 bg-sand-50 border border-sand-200 rounded-2xl p-4">
+                <div class="w-11 h-11 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p class="text-xs text-navy-700 font-semibold">الهاتف / واتساب المباشر</p>
+                  <div class="flex flex-wrap items-center gap-3 mt-1">
+                    <a href="tel:+213658900112" class="text-sm sm:text-base font-extrabold text-navy-950 hover:text-teal-600 transition" dir="ltr">+213 658 900 112</a>
+                    <span class="text-xs text-navy-700" dir="ltr">(0658900112)</span>
+                  </div>
+                  <a
+                    href="https://wa.me/213658900112?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Blue%20Wave%20Nautique%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D9%88%D9%87%D8%B1%D8%A7%D9%86."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 hover:text-teal-500 mt-1.5"
+                  >
+                    <span>مراسلة عبر واتساب</span>
+                    <span>←</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="flex items-start gap-4 bg-sand-50 border border-sand-200 rounded-2xl p-4">
+                <div class="w-11 h-11 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p class="text-xs text-navy-700 font-semibold">البريد الإلكتروني</p>
+                  <div class="flex flex-wrap items-center gap-2 mt-1">
+                    <a href="mailto:mohamedyacineboucheteur@gmail.com" class="text-xs sm:text-sm font-extrabold text-navy-950 hover:text-teal-600 transition break-all" dir="ltr">
+                      mohamedyacineboucheteur@gmail.com
+                    </a>
+                    <button
+                      type="button"
+                      onclick="copyToClipboard('mohamedyacineboucheteur@gmail.com', 'تم نسخ البريد الإلكتروني')"
+                      class="text-[11px] font-bold bg-white border border-sand-300 hover:bg-sand-100 text-navy-800 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                    >
+                      نسخ
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="flex items-start gap-4 bg-sand-50 border border-sand-200 rounded-2xl p-4">
+                <div class="w-11 h-11 rounded-xl bg-navy-900 text-teal-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs text-navy-700 font-semibold">منطقة النشاط والانطلاق</p>
+                  <p class="text-sm sm:text-base font-extrabold text-navy-950 mt-0.5">وهران، الجزائر</p>
+                  <p class="text-xs text-navy-700 mt-0.5">نقاط انطلاق ساحلية ضمن عين الترك، المرسى الكبير، وكوراليس</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Working Inquiry Form Column -->
+          <div class="lg:col-span-7">
+            <div class="bg-sand-50 border border-sand-200 rounded-3xl p-6 sm:p-8 shadow-coastal">
+              <h3 class="text-xl font-extrabold text-navy-950 mb-1">أرسل استفسارك أو طلبك المباشر</h3>
+              <p class="text-xs sm:text-sm text-navy-700 mb-6">
+                املأ البيانات التالية وسنراجع طلبك للرد عليك وتأكيد التفاصيل المناسبة.
+              </p>
+
+              <form id="contact-inquiry-form" class="space-y-4" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="inquiry-name" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                      الاسم الكامل <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                      id="inquiry-name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="مثال: أمين بن علي"
+                      class="w-full rounded-xl bg-white border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 outline-none transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="inquiry-phone" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                      رقم الهاتف / واتساب <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                      id="inquiry-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      dir="ltr"
+                      placeholder="0658 900 112"
+                      class="w-full rounded-xl bg-white border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 text-right outline-none transition"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="inquiry-email" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                      البريد الإلكتروني
+                    </label>
+                    <input
+                      id="inquiry-email"
+                      name="email"
+                      type="email"
+                      dir="ltr"
+                      placeholder="name@example.com"
+                      class="w-full rounded-xl bg-white border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 text-right outline-none transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="inquiry-type" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                      نوع الرحلة أو الخدمة <span class="text-red-600">*</span>
+                    </label>
+                    <select
+                      id="inquiry-type"
+                      name="tripType"
+                      required
+                      class="w-full rounded-xl bg-white border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 outline-none transition bg-white"
+                    >
+                      <option value="">اختر نوع الرحلة...</option>
+                      <option value="رحلة بحرية وجولة ساحلية">رحلة بحرية وجولة ساحلية</option>
+                      <option value="كراء قارب (عائلي أو خاص)">كراء قارب (عائلي أو خاص)</option>
+                      <option value="رحلة صيد ترفيهي">رحلة صيد ترفيهي</option>
+                      <option value="استفسار عام أو مجموعة خاصة">استفسار عام أو مجموعة خاصة</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="inquiry-message" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                    تفاصيل الاستفسار أو التاريخ المفضل <span class="text-red-600">*</span>
+                  </label>
+                  <textarea
+                    id="inquiry-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="اذكر التاريخ التقريبي، عدد الأشخاص، نقطة الانطلاق المفضلة في وهران، أو أي ملاحظات..."
+                    class="w-full rounded-xl bg-white border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 outline-none transition resize-y"
+                  ></textarea>
+                </div>
+
+                <div id="inquiry-feedback" class="hidden rounded-xl p-4 text-xs sm:text-sm font-semibold"></div>
+
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-500 active:bg-teal-700 text-white font-extrabold text-sm px-8 py-3.5 rounded-xl shadow-md transition cursor-pointer"
+                >
+                  <span>إرسال الاستفسار</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer id="footer-text">
-    بوشطر للسياحة البحرية — رحلات وحفلات بحرية وهران.
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 text-sand-100 pt-12 pb-8 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-navy-800">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center font-extrabold text-sm">
+              BW
+            </div>
+            <div>
+              <p class="font-extrabold text-base text-white">Blue Wave Nautique</p>
+              <p class="text-xs text-teal-400 font-semibold">وهران للترفيه البحري</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-sand-200/80 leading-relaxed">
+            منصة تعريفية وحجز لخدمات النزهات البحرية، كراء القوارب، والصيد الترفيهي بساحل وهران (عين الترك، المرسى الكبير، كوراليس) وفق معايير السلامة البحرية.
+          </p>
+        </div>
+
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <p class="font-bold text-white mb-3">روابط سريعة</p>
+          <ul class="space-y-2 text-sand-200/80">
+            <li><a href="#trips-section" class="hover:text-teal-400 transition">العروض والرحلات</a></li>
+            <li><a href="#safety-section" class="hover:text-teal-400 transition">السلامة والجودة البحرية</a></li>
+            <li><a href="#routes-section" class="hover:text-teal-400 transition">المسارات الساحلية في وهران</a></li>
+            <li><a href="#faq-section" class="hover:text-teal-400 transition">الأسئلة الشائعة</a></li>
+            <li><a href="#contact-section" class="hover:text-teal-400 transition">تواصل معنا</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <p class="font-bold text-white mb-3">معلومات التواصل</p>
+          <p class="text-sand-200/80">الموقع: <span class="text-white font-semibold">وهران، الجزائر</span></p>
+          <p class="text-sand-200/80">
+            الهاتف / واتساب:
+            <a href="tel:+213658900112" class="text-teal-400 hover:underline font-bold" dir="ltr">+213 658 900 112</a>
+          </p>
+          <p class="text-sand-200/80">
+            البريد:
+            <a href="mailto:mohamedyacineboucheteur@gmail.com" class="text-teal-400 hover:underline break-all" dir="ltr">
+              mohamedyacineboucheteur@gmail.com
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sand-200/70">
+        <p>© <span id="current-year">2026</span> Blue Wave Nautique — وهران للترفيه البحري. جميع الحقوق محفوظة.</p>
+        <p>تخضع الرحلات لحالة الطقس والبحر وتوافر المقاعد أو القوارب.</p>
+      </div>
+    </div>
   </footer>
 
+  <!-- INTERACTIVE BOOKING MODAL / DRAWER -->
+  <div
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-navy-950/70 backdrop-blur-sm"
+  >
+    <div class="modal-enter relative w-full max-w-xl bg-white rounded-3xl shadow-coastal-lg border border-sand-200 overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-l from-navy-950 to-navy-800 text-white px-6 py-5 flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-teal-400 font-bold">حجز رحلة أو قارب في وهران</p>
+          <h3 id="booking-modal-title" class="text-lg sm:text-xl font-extrabold mt-0.5">احجز رحلتك البحرية</h3>
+        </div>
+        <button
+          id="close-booking-modal"
+          type="button"
+          aria-label="إغلاق نافذة الحجز"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <div class="p-6 overflow-y-auto space-y-4">
+        <form id="booking-form" class="space-y-4" novalidate>
+          <!-- Package Selection -->
+          <div>
+            <label for="booking-package" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+              اختر الباقة أو القارب <span class="text-red-600">*</span>
+            </label>
+            <select
+              id="booking-package"
+              name="package"
+              required
+              class="w-full rounded-xl bg-sand-50 border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm font-semibold text-navy-950 outline-none transition"
+            >
+              <!-- Populated dynamically from TRIPS_DATA -->
+            </select>
+          </div>
+
+          <!-- Selected Package Summary Pill -->
+          <div id="booking-package-summary" class="bg-teal-100/60 border border-teal-400/30 rounded-2xl p-3.5 text-xs text-navy-900 flex flex-wrap items-center justify-between gap-2">
+            <span id="summary-zone" class="font-bold">الانطلاق: ساحل وهران</span>
+            <span id="summary-duration" class="font-semibold">المدة: --</span>
+            <span id="summary-capacity" class="font-semibold">السعة: --</span>
+          </div>
+
+          <!-- Date & Time Slot -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="booking-date" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                التاريخ المفضل <span class="text-red-600">*</span>
+              </label>
+              <input
+                id="booking-date"
+                name="date"
+                type="date"
+                required
+                class="w-full rounded-xl bg-sand-50 border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="booking-slot" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                الفترة الزمنية <span class="text-red-600">*</span>
+              </label>
+              <select
+                id="booking-slot"
+                name="timeSlot"
+                required
+                class="w-full rounded-xl bg-sand-50 border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 outline-none transition"
+              >
+                <option value="الفترة الصباحية (08:30 - 12:00)">الفترة الصباحية (08:30 - 12:00)</option>
+                <option value="فترة بعد الزوال (13:30 - 17:00)">فترة بعد الزوال (13:30 - 17:00)</option>
+                <option value="فترة الغروب (17:15 - 19:45)">فترة الغروب (17:15 - 19:45)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Guests & Full Name -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="booking-guests" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                عدد المرافقين (الأشخاص) <span class="text-red-600">*</span>
+              </label>
+              <input
+                id="booking-guests"
+                name="guests"
+                type="number"
+                min="1"
+                max="20"
+                value="4"
+                required
+                class="w-full rounded-xl bg-sand-50 border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="booking-name" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                الاسم الكامل <span class="text-red-600">*</span>
+              </label>
+              <input
+                id="booking-name"
+                name="fullName"
+                type="text"
+                required
+                placeholder="الاسم واللقب"
+                class="w-full rounded-xl bg-sand-50 border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 outline-none transition"
+              />
+            </div>
+          </div>
+
+          <!-- Phone / WhatsApp -->
+          <div>
+            <label for="booking-phone" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+              رقم الهاتف / واتساب للتأكيد <span class="text-red-600">*</span>
+            </label>
+            <input
+              id="booking-phone"
+              name="phone"
+              type="tel"
+              required
+              dir="ltr"
+              placeholder="0658 900 112"
+              class="w-full rounded-xl bg-sand-50 border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-3 text-sm text-navy-950 text-right outline-none transition"
+            />
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label for="booking-notes" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+              ملاحظات إضافية (وجود أطفال، طلبات خاصة...)
+            </label>
+            <textarea
+              id="booking-notes"
+              name="notes"
+              rows="2"
+              placeholder="مثال: نفضل الانطلاق من عين الترك، ومعنا طفلان..."
+              class="w-full rounded-xl bg-sand-50 border border-sand-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-2.5 text-sm text-navy-950 outline-none transition resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Booking Confirmation Box -->
+          <div id="booking-confirmation" class="hidden rounded-2xl bg-teal-100/80 border border-teal-500/40 p-4 text-xs sm:text-sm text-navy-950 space-y-2">
+            <!-- Populated upon submission -->
+          </div>
+
+          <!-- Submit Actions -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <button
+              type="submit"
+              class="flex-1 bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-md transition cursor-pointer"
+            >
+              تأكيد إرسال طلب الحجز
+            </button>
+            <a
+              id="booking-whatsapp-link"
+              href="https://wa.me/213658900112"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition"
+            >
+              <span>إرسال عبر واتساب</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-5 z-50 hidden bg-navy-950 text-white border border-teal-500/50 px-4 py-3 rounded-2xl shadow-coastal-lg text-xs sm:text-sm font-bold items-center gap-2.5"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+    <span id="toast-message">تم التنفيذ</span>
+  </div>
+
   <script>
-    const CONFIG = {
-      brandDz: "⚓ بوشطر للسياحة البحرية",
-      brandAr: "⚓ بوشطر للسياحة البحرية",
-      brandFr: "⚓ Boucheteur Tourisme Maritime",
-      whatsapp: "213658900112",
-      eurRate: 250
-    };
-
-    const VIBES = {
-      dz: [
-        {
-          title: "راسك يرتاح والجو نقي",
-          desc: "ماشي غير إشهار وهدرة؛ الباطو نقي، الكل واضح من اللول، والبحر ينسّيك في الضغط والتعب."
-        },
-        {
-          title: "اللي نقولوه تلقاه في الصح",
-          desc: "الصور، القعدة، والراحة اللي تشوفها هنا هي اللي تعيشها فوق الماء مع صحابك ولا فاميلتك."
-        },
-        {
-          title: "كل واحد وقعدتو",
-          desc: "تحب بلاصة وحدك تستمتع بالبحر، ولا تلمّ الشلة، ولا دير فرحة ولا تخرّج؛ نرتبوها على حسابك."
-        },
-        {
-          title: "نسمعولك باش نزيدو نتحسنو",
-          desc: "رايك يهمنا بزاف؛ كل خرجـة تعلمنا نزيدو نرقّيو الخدمة باش الجاية تكون أحسن."
-        }
-      ],
-      ar: [
-        {
-          title: "راحة بال ووضوح من البداية",
-          desc: "الأمر يتجاوز مجرد إعلان؛ تفاصيل واضحة، قارب مريح، وأجواء بحرية تمنحك صفاءً ومتعة حقيقية."
-        },
-        {
-          title: "وعد يظهر في الواقع",
-          desc: "ما نعرضه هو ما تجده على متن القارب: تنظيم عملي، صور حقيقية، وتجربة يلمسها الضيف بنفسه."
-        },
-        {
-          title: "مرونة تناسب كل لحظة",
-          desc: "رحلة فردية هادئة، خرجات جماعية، أو مناسبات وحفلات؛ نصمم التجربة بما يلائم وقتك ومزاجك."
-        },
-        {
-          title: "تطوير مستمر مع ضيوفنا",
-          desc: "ملاحظات زبائننا هي أساس التحسين المستمر لتبقى كل رحلة أفضل من سابقتها."
-        }
-      ],
-      fr: [
-        {
-          title: "Sérénité et clarté dès le départ",
-          desc: "Plus qu'une simple annonce : un cadre soigné, des infos claires et l'air marin pour décrocher vraiment."
-        },
-        {
-          title: "Une promesse visible sur l'eau",
-          desc: "Ce que vous voyez est ce que vous vivez : confort à bord, photos réelles et accueil attentif."
-        },
-        {
-          title: "Flexible selon votre moment",
-          desc: "Place individuelle, sortie entre amis ou fête privée : on s'adapte à votre envie."
-        },
-        {
-          title: "Toujours mieux avec vos retours",
-          desc: "Vos avis nous aident à ajuster et améliorer chaque sortie au fil du temps."
-        }
-      ]
-    };
-
-    const SPECS = {
-      dz: [
-        "🚤 الطول: 6.70 متر",
-        "💺 السعة: 11 بلاصة ثابتة",
-        "🛋️ كراسي جلد مخدومين مليح",
-        "🪵 أرضية EVA شكل خشب",
-        "🧭 شاشة ملاحة وموتور Yamaha",
-        "🛟 سلم، بوفات، ولي جيلي سفتاج"
-      ],
-      ar: [
-        "🚤 الطول: 6.70 متر",
-        "💺 السعة: 11 مقعدًا ثابتًا",
-        "🛋️ مقاعد جلد مطرز فاخر",
-        "🪵 أرضية فوم EVA خشب",
-        "🧭 شاشة ملاحة ومحرك Yamaha",
-        "🛟 سلم صعود وبوفات وسترات نجاة"
-      ],
-      fr: [
-        "🚤 Longueur : 6,70 m",
-        "💺 Capacité : 11 places fixes",
-        "🛋️ Sièges cuir surpiqué",
-        "🪵 Pont mousse EVA effet bois",
-        "🧭 Écran navigation & Yamaha",
-        "🛟 Échelle, bouées & gilets"
-      ]
-    };
-
-    const OFFERS = [
+    // =========================================================================
+    // DATA: Trips, Boat Rentals & Recreational Fishing Offerings in Oran
+    // =========================================================================
+    const TRIPS_DATA = [
       {
-        category: "individual",
-        image: "images/cliffs-cove.jpg",
-        badgeDz: "بلاصة فردية • البلايص محدودين",
-        badgeAr: "حجز فردي • أماكن محدودة",
-        badgeFr: "Place individuelle • Places limitées",
-        titleDz: "تيكي فردي — تحويسة ساحل غرب وهران",
-        titleAr: "تذكرة فردية — نزهة ساحل غرب وهران",
-        titleFr: "Place individuelle — Balade côte ouest Oran",
-        metaDz: "🌊 الخلجان الصخرية وغرب وهران • 💺 قعدة مريحة",
-        metaAr: "🌊 الخلجان الصخرية وغرب وهران • 💺 مقعد مريح",
-        metaFr: "🌊 Criques rocheuses & Ouest Oran • 💺 Siège confort",
-        descDz: "احجز بلاصتك وحدك وبدّل الجو وسط البحر والمناظر الشابة على باطو مجهز كامل.",
-        descAr: "احجز مكانك الفردي واستمتع بأجواء البحر والمناظر الساحلية على متن قارب مجهّز بالكامل.",
-        descFr: "Réservez votre place individuelle et profitez de la mer à bord d'un bateau tout équipé.",
-        priceDzd: 4500,
-        unitDz: "للواحد",
-        unitAr: "للشخص",
-        unitFr: "par personne"
+        id: 'tour-ain-el-turk',
+        title: 'جولة خليج عين الترك والمرسى الكبير',
+        category: 'رحلات بحرية وجولات',
+        badge: 'نزهة ساحلية',
+        duration: 'ساعتان ونصف (2.5 ساعة)',
+        capacity: 'حتى 8 أشخاص',
+        departureZone: 'عين الترك / المرسى الكبير، وهران',
+        safetySummary: 'سترات نجاة للجميع، اتصال VHF، ملاحة GPS، ومراجعة حالة البحر قبل الانطلاق.',
+        description: 'نزهة بحرية ممتعة على طول الساحل القريب من عين الترك والمرسى الكبير مع إطلالات مفتوحة على البحر المتوسط.'
       },
       {
-        category: "individual",
-        image: "images/habibas-sunset.jpg",
-        badgeDz: "بلاصة فردية • خرجة في البحر",
-        badgeAr: "حجز فردي • جولة بحرية",
-        badgeFr: "Place individuelle • Sortie mer",
-        titleDz: "تيكي فردي — إبحار نحو الجزر",
-        titleAr: "تذكرة فردية — إبحار نحو الجزر",
-        titleFr: "Place individuelle — Cap vers les îles",
-        metaDz: "🌊 الساحل الغربي",
-        metaAr: "🌊 الساحل الغربي",
-        metaFr: "🌊 Côte ouest",
-        descDz: "خرجة بحرية زينة تريّح فيها راسك بين زرقة البحر والخلجان.",
-        descAr: "تجربة بحرية ممتعة للفرد بين زرقة المتوسط والخلجان الساحلية الخلابة.",
-        descFr: "Une expérience maritime agréable en solo entre bleu méditerranéen et criques.",
-        priceDzd: 4500,
-        unitDz: "للواحد / ساعة ونص",
-        unitAr: "للشخص",
-        unitFr: "par personne / 1h30"
+        id: 'tour-sunset-oran',
+        title: 'نزهة غروب الشمس قبالة المرسى الكبير',
+        category: 'رحلات بحرية وجولات',
+        badge: 'أوقات الغروب',
+        duration: 'ساعتان (2 ساعة)',
+        capacity: 'حتى 6 أشخاص',
+        departureZone: 'المرسى الكبير، وهران',
+        safetySummary: 'سترات نجاة، إضاءة ملاحية، جهاز VHF، وتحديد المسار وفق حالة الرياح.',
+        description: 'إبحار هادئ في ساعات الغروب للاستمتاع بألوان السماء والبحر قبالة السواحل الوهرانية.'
       },
       {
-        category: "group",
-        image: "images/bay-birds.jpg",
-        badgeDz: "خرجة جماعية • سياحة",
-        badgeAr: "حجز جماعي • رحلة سياحية",
-        badgeFr: "Réservation groupe • Sortie touristique",
-        titleDz: "رحلة جماعية للسياحة نحو غرب وهران",
-        titleAr: "رحلة سياحية جماعية إلى غرب وهران",
-        titleFr: "Sortie collective vers l'ouest d'Oran",
-        metaDz: "👥 حتى 11 راكب • 🌊 مسار ساحلي",
-        metaAr: "👥 حتى 11 راكبًا • 🌊 مسار ساحلي سياحي",
-        metaFr: "👥 Jusqu'à 11 passagers • 🌊 Parcours côtier",
-        descDz: "لمّ صحابك ولا فاميلتك وديرو خرجة منظمة تكتشفو فيها أجمل بلايص الساحل.",
-        descAr: "رحلة جماعية منظمة للأصدقاء أو العائلات أو مجموعات الزوار لاكتشاف أجمل المقاطع الساحلية.",
-        descFr: "Sortie collective conviviale pour amis, familles ou visiteurs le long du littoral.",
-        priceDzd: 32000,
-        unitDz: "للخرجة الجماعية",
-        unitAr: "للرحلة الجماعية",
-        unitFr: "par sortie groupe"
+        id: 'rental-family-boat',
+        title: 'كراء قارب نزهة عائلي مع ربان',
+        category: 'كراء القوارب',
+        badge: 'كراء خاص',
+        duration: 'نصف يوم (4 ساعات)',
+        capacity: 'حتى 10 أشخاص',
+        departureZone: 'عين الترك، وهران',
+        safetySummary: 'ربان مطلع على الساحل، سترات نجاة شاملة، GPS، VHF، ومعدات أمان متكاملة.',
+        description: 'قارب مخصص للعائلات والمجموعات الراغبة في نزهة خاصة وتوقف ساحلي مناسب عندما يسمح البحر.'
       },
       {
-        category: "parties",
-        image: "images/sea-picnic.jpg",
-        badgeDz: "حفلات ومناسبات",
-        badgeAr: "حفلات ومناسبات خاصة",
-        badgeFr: "Fêtes & événements privés",
-        titleDz: "حفلات ومناسبات خاصة فوق القارب",
-        titleAr: "إقامة حفلات ومناسبات خاصة على متن القارب",
-        titleFr: "Organisation fêtes & événements à bord",
-        metaDz: "🎉 أعياد ميلاد، نجاح، وجلسات • 💺 حتى 11 بلاصة",
-        metaAr: "🎉 أعياد ميلاد وجلسات بحرية • 💺 حتى 11 مقعدًا",
-        metaFr: "🎉 Anniversaires, réussite & moments en mer • 💺 11 places",
-        descDz: "دير فرحتك ولا مناسبتك وسط البحر في جو شباب وقعدة مريحة تبقى ذكرى شابة.",
-        descAr: "اجعل مناسبتك أو احتفالك مميزًا في عرض البحر بأجواء راقية ومقاعد جلدية مريحة وأرضية خشبية أنيقة.",
-        descFr: "Célébrez vos moments spéciaux en mer dans un cadre élégant avec sièges cuir et pont EVA.",
-        priceDzd: 38000,
-        unitDz: "للمناسبة",
-        unitAr: "للمناسبة",
-        unitFr: "par événement"
+        id: 'rental-full-day-escape',
+        title: 'كراء قارب ليوم بحري كامل',
+        category: 'كراء القوارب',
+        badge: 'يوم كامل',
+        duration: 'حتى 7 ساعات',
+        capacity: 'حتى 12 شخصاً',
+        departureZone: 'ساحل وهران (عين الترك / كوراليس)',
+        safetySummary: 'فحص مسبق شامل، سترات نجاة، VHF، GPS، ومتابعة مستمرة لنشرة الطقس البحري.',
+        description: 'تجربة مرنة لمحبي قضاء يوم بحري أطول على امتداد الخلجان والسواحل القريبة من وهران.'
+      },
+      {
+        id: 'fishing-coastal-coves',
+        title: 'رحلة صيد ترفيهي ساحلية بوهران',
+        category: 'صيد ترفيهي',
+        badge: 'صيد ترفيهي',
+        duration: '4 ساعات',
+        capacity: 'حتى 6 أشخاص',
+        departureZone: 'كوراليس / السواحل القريبة من وهران',
+        safetySummary: 'سترات نجاة، GPS لتحديد النقاط، VHF، والتزام كامل بإرشادات السلامة البحرية.',
+        description: 'رحلة مخصصة لهواة الصيد الترفيهي في مواقع ساحلية مختارة حسب صفاء المياه واتجاه الرياح.'
+      },
+      {
+        id: 'fishing-morning-outing',
+        title: 'جولة صيد ترفيهي صباحية هادئة',
+        category: 'صيد ترفيهي',
+        badge: 'صباحي',
+        duration: '3 ساعات ونصف',
+        capacity: 'حتى 5 أشخاص',
+        departureZone: 'المرسى الكبير / عين الترك، وهران',
+        safetySummary: 'معدات أمان قياسية، سترات نجاة، ملاحة GPS، واتصال VHF.',
+        description: 'انطلاق صباحي مبكر للاستمتاع بهدوء البحر وممارسة الصيد الترفيهي ضمن أجواء منظمة.'
       }
     ];
 
-    const ORAN_SCENES = [
-      {
-        image: "images/cove-boat.jpg",
-        capDz: "خلجان وماء فيروزي صافي",
-        capAr: "خلجان ومياه فيروزية صافية",
-        capFr: "Criques et eaux turquoise limpides"
-      },
-      {
-        image: "images/port-view.jpg",
-        capDz: "بلاصة الانطلاق والرسو على الساحل",
-        capAr: "نقطة الانطلاق والرسو على الساحل",
-        capFr: "Point de départ et mouillage côtier"
-      },
-      {
-        image: "images/paella-sea.jpg",
-        capDz: "قعدة وماكلة بحرية قدام البحر",
-        capAr: "جلسات ووجبات بحرية على الشاطئ",
-        capFr: "Moments conviviaux & repas face à la mer"
-      },
-      {
-        image: "images/lighthouse.jpg",
-        capDz: "المنارة التاريخية تطل على البحر",
-        capAr: "المنارة التاريخية المطلة على البحر",
-        capFr: "Phare historique surplombant la mer"
-      },
-      {
-        image: "images/deep-blue-cliff.jpg",
-        capDz: "زرقة البحر العميق والصخور",
-        capAr: "زرقة المياه العميقة والجروف الصخرية",
-        capFr: "Bleu profond et falaises côtières"
-      },
-      {
-        image: "images/turquoise-rocks.jpg",
-        capDz: "ممر صخري وماء صافي يشهي",
-        capAr: "ممر صخري ومياه ساحلية ساحرة",
-        capFr: "Passage rocheux et eaux cristallines"
-      },
-      {
-        image: "images/habibas-sunset.jpg",
-        capDz: "تحيا الجزائر",
-        capAr: "تحيا الجزائر",
-        capFr: "Vive l'Algérie"
-      },
-      {
-        image: "images/bay-birds.jpg",
-        capDz: "خليج هادي بين الصخور",
-        capAr: "خليج طبيعي هادئ بين الصخور",
-        capFr: "Baie naturelle paisible entre les rochers"
-      }
-    ];
+    // =========================================================================
+    // STATE & DOM REFERENCES
+    // =========================================================================
+    let activeCategory = 'الكل';
 
-    const TEXTS = {
-      dz: {
-        dir: "rtl",
-        navBoat: "القارب والمزايا",
-        navOffers: "الحجز الفردي والجماعي",
-        navOran: "صور الرحلات والساحل",
-        heroPill: "الشريط الساحلي الوهراني",
-        heroTitle: "رحلات بحرية وحفلات على متن قارب النزهة",
-        heroSub: "احجز بلاصتك وحدك ولا نظّم خرجة جماعية وحفلة بحرية شابة سواحل وهران، على قارب مريح طولو 6.70 متر و11 بلاصة.",
-        ctaBook: "احجز رحلتك دوكا",
-        ctaOran: "شوف صور الساحل",
-        vibeHeading: "علاش الناس تخير تطلع معانا في البحر؟",
-        boatTitle: "قارب نزهة عصري بطول 6.70 متر — راحة وأناقة في البحر",
-        boatDesc: "مخدوم للنزهات السياحية والحفلات الخاصة والخرجات البحرية الممتعة نحو غرب وهران، بلمسات تخلّي قعدتك وما تنساش.",
-        boatWa: "تواصل واحجز في واتساب",
-        offersHeading: "عروض الحجز الفردي والرحلات الجماعية والحفلات",
-        oranHeading: "صور حقيقية من رحلاتنا وسواحل وهران",
-        filters: {
-          all: "الكل",
-          individual: "حجز فردي",
-          group: "رحلات جماعية",
-          parties: "حفلات ومناسبات"
-        },
-        namePh: "اسمك",
-        seatsPh: "عدد البلايص (1-11)",
-        datePh: "النهار اللي تحب",
-        bookBtn: "احجز في واتساب",
-        footer: "بوشطر للسياحة البحرية — رحلات وحفلات بحرية غرب وهران."
-      },
-      ar: {
-        dir: "rtl",
-        navBoat: "القارب والمزايا",
-        navOffers: "الحجز الفردي والجماعي",
-        navOran: "صور الرحلات والساحل",
-        heroPill: "الشريط الساحلي الوهراني",
-        heroTitle: "رحلات بحرية وحفلات على متن قارب النزهة",
-        heroSub: "احجز مكانك الفردي أو نظّم رحلة جماعية وحفلة بحرية مميزة بين سواحل وهران، على متن قارب مريح بطول 6.70 متر و11 مقعدًا فاخرًا.",
-        ctaBook: "احجز رحلتك الآن",
-        ctaOran: "شاهد صور الساحل
+    const tripsGrid = document.getElementById('trips-grid');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const bookingModal = document.getElementById('booking-modal');
+    const closeBookingModalBtn = document.getElementById('close-booking-modal');
+    const bookingPackageSelect = document.getElementById('booking-package');
+    const bookingForm = document.getElementById('booking-form');
+    const bookingConfirmation = document.getElementById('booking-confirmation');
+    const bookingWhatsappLink = document.getElementById('booking-whatsapp-link');
+
+    const contactForm = document.getElementById('contact-inquiry-form');
+    const inquiryFeedback = document.getElementById('inquiry-feedback');
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    // =========================================================================
+    // RENDER TRIPS & RENTALS CATALOG
+    // =========================================================================
+    function renderTrips() {
+      const filtered = activeCategory === 'الكل'
+        ? TRIPS_DATA
+        : TRIPS_DATA.filter((item) => item.category === activeCategory);
+
+      tripsGrid.innerHTML = filtered.map((trip) => `
+        <article class="bg-white rounded-3xl border border-sand-200 shadow-coastal hover:shadow-coastal-lg transition flex flex-col justify-between overflow-hidden">
+          <div class="p-6 space-y-4">
+            <!-- Top Badge & Category -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">
+                ${escapeHtml(trip.category)}
+              </span>
+              <span class="text-xs font-semibold text-navy-700 bg-sand-100 border border-sand-200 px-2.5 py-1 rounded-lg">
+                ${escapeHtml(trip.badge)}
+              </span>
+            </div>
+
+            <!-- Title & Description -->
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 leading-snug">
+                ${escapeHtml(trip.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-navy-700 mt-2 leading-relaxed">
+                ${escapeHtml(trip.description)}
+              </p>
+            </div>
+
+            <!-- Metadata List -->
+            <div class="bg-sand-50 border border-sand-200 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-navy-700 font-semibold">المدة:</span>
+                <span class="font-bold text-navy-950">${escapeHtml(trip.duration)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-navy-700 font-semibold">السعة:</span>
+                <span class="font-bold text-navy-950">${escapeHtml(trip.capacity)}</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-navy-700 font-semibold shrink-0">الانطلاق في وهران:</span>
+                <span class="font-bold text-teal-700 text-left">${escapeHtml(trip.departureZone)}</span>
+              </div>
+            </div>
+
+            <!-- Safety Summary -->
+            <div class="text-xs text-navy-700 bg-teal-100/40 border border-teal-400/25 rounded-xl p-3 leading-relaxed">
+              <span class="font-bold text-navy-950">تجهيزات السلامة:</span>
+              ${escapeHtml(trip.safetySummary)}
+            </div>
+          </div>
+
+          <!-- Card CTA -->
+          <div class="px-6 pb-6 pt-1">
+            <button
+              type="button"
+              onclick="openBookingModal('${escapeJsSingleQuote(trip.title)}')"
+              class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-teal-600 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>احجز هذا العرض</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Category filter click handlers
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.getAttribute('data-category');
+
+        filterTabs.forEach((t) => {
+          const isSelected = t === tab;
+          t.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            t.classList.add('bg-navy-900', 'text-white');
+            t.classList.remove('text-navy-800', 'hover:bg-sand-100');
+          } else {
+            t.classList.remove('bg-navy-900', 'text-white');
+            t.classList.add('text-navy-800', 'hover:bg-sand-100');
+          }
+        });
+
+        renderTrips();
+      });
+    });
+
+    // =========================================================================
+    // BOOKING MODAL LOGIC
+    // =========================================================================
+    function populateBookingPackages() {
+      bookingPackageSelect.innerHTML = TRIPS_DATA.map((trip) => `
+        <option value="${escapeHtml(trip.title)}">${escapeHtml(trip.title)} — (${escapeHtml(trip.duration)})</option>
+      `).join('');
+      updateBookingPackageSummary();
+    }
+
+    function updateBookingPackageSummary() {
+      const selectedTitle = bookingPackageSelect.value;
+      const trip = TRIPS_DATA.find((t) => t.title === selectedTitle) || TRIPS_DATA[0];
+      if (!trip) return;
+
+      document.getElementById('summary-zone').textContent = `الانطلاق: ${trip.departureZone}`;
+      document.getElementById('summary-duration').textContent = `المدة: ${trip.duration}`;
+      document.getElementById('summary-capacity').textContent = `السعة: ${trip.capacity}`;
+      updateWhatsappBookingHref();
+    }
+
+    function openBookingModal(preselectedTitle = '') {
+      if (preselectedTitle) {
+        const exists = Array.from(bookingPackageSelect.options).some((opt) => opt.value === preselectedTitle);
+        if (exists) {
+          bookingPackageSelect.value = preselectedTitle;
+        }
+      }
+      updateBookingPackageSummary();
+
+      // Default date to tomorrow if empty
+      const dateInput = document.getElementById('booking-date');
+      if (!dateInput.value) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+      }
+
+      bookingConfirmation.classList.add('hidden');
+      bookingConfirmation.innerHTML = '';
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function updateWhatsappBookingHref() {
+      const pkg = document.getElementById('booking-package').value;
+      const date = document.getElementById('booking-date').value || 'قريباً';
+      const slot = document.getElementById('booking-slot').value;
+      const guests = document.getElementById('booking-guests').value;
+      const name = document.getElementById('booking-name').value;
+
+      const text = `مرحباً Blue Wave Nautique (وهران)، أود طلب حجز:\n• العرض: ${pkg}\n• التاريخ: ${date}\n• الفترة: ${slot}\n• عدد الأشخاص: ${guests}${name ? `\n• الاسم: ${name}` : ''}`;
+      bookingWhatsappLink.href = `https://wa.me/213658900112?text=${encodeURIComponent(text)}`;
+    }
+
+    bookingPackageSelect.addEventListener('change', updateBookingPackageSummary);
+    ['booking-date', 'booking-slot', 'booking-guests', 'booking-name'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateWhatsappBookingHref);
+      document.getElementById(id).addEventListener('change', updateWhatsappBookingHref);
+    });
+
+    closeBookingModalBtn.addEventListener('click', closeBookingModal);
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !bookingModal.classList.contains('hidden')) {
+        closeBookingModal();
+      }
+    });
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const pkg = document.getElementById('booking-package').value.trim();
+      const date = document.getElementById('booking-date').value.trim();
+      const slot = document.getElementById('booking-slot').value.trim();
+      const guests = document.getElementById('booking-guests').value.trim();
+      const fullName = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const notes = document.getElementById('booking-notes').value.trim();
+
+      if (!pkg || !date || !slot || !guests || !fullName || !phone) {
+        bookingConfirmation.className = 'rounded-2xl bg-red-50 border border-red-300 p-4 text-xs sm:text-sm text-red-800 font-bold';
+        bookingConfirmation.textContent = 'يرجى تعبئة جميع الحقول المطلوبة (الباقة، التاريخ، الفترة، عدد المرافقين، الاسم، ورقم الهاتف).';
+        bookingConfirmation.classList.remove('hidden');
+        return;
+      }
+
+      updateWhatsappBookingHref();
+
+      bookingConfirmation.className = 'rounded-2xl bg-teal-100/80 border border-teal-500/40 p-4 text-xs sm:text-sm text-navy-950 space-y-1.5';
+      bookingConfirmation.innerHTML = `
+        <p class="font-extrabold text-teal-900">تم تسجيل طلب الحجز الأولي بنجاح</p>
+        <p><strong>الاسم:</strong> ${escapeHtml(fullName)} — <strong>الهاتف:</strong> <span dir="ltr">${escapeHtml(phone)}</span></p>
+        <p><strong>العرض:</strong> ${escapeHtml(pkg)}</p>
+        <p><strong>الموعد:</strong> ${escapeHtml(date)} (${escapeHtml(slot)}) — <strong>المرافقون:</strong> ${escapeHtml(guests)}</p>
+        ${notes ? `<p><strong>ملاحظات:</strong> ${escapeHtml(notes)}</p>` : ''}
+        <p class="text-xs text-navy-800 pt-1">سيتم مراجعة حالة البحر وتأكيد الموعد معكم عبر الهاتف أو واتساب (+213 658 900 112)، أو يمكنكم إرساله مباشرة عبر زر واتساب أعلاه.</p>
+      `;
+      bookingConfirmation.classList.remove('hidden');
+      showToast('تم تجهيز طلب الحجز بنجاح');
+    });
+
+    // =========================================================================
+    // CONTACT INQUIRY FORM LOGIC
+    // =========================================================================
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('inquiry-name').value.trim();
+      const phone = document.getElementById('inquiry-phone').value.trim();
+      const email = document.getElementById('inquiry-email').value.trim();
+      const tripType = document.getElementById('inquiry-type').value.trim();
+      const message = document.getElementById('inquiry-message').value.trim();
+
+      if (!name || !phone || !tripType || !message) {
+        inquiryFeedback.className = 'rounded-xl p-4 text-xs sm:text-sm font-bold bg-red-50 border border-red-300 text-red-800';
+        inquiryFeedback.textContent = 'يرجى إكمال الحقول الإلزامية: الاسم الكامل، رقم الهاتف، نوع الرحلة، وتفاصيل الاستفسار.';
+        inquiryFeedback.classList.remove('hidden');
+        return;
+      }
+
+      inquiryFeedback.className = 'rounded-xl p-4 text-xs sm:text-sm font-semibold bg-teal-100/80 border border-teal-500/40 text-navy-950 space-y-1';
+      inquiryFeedback.innerHTML = `
+        <p class="font-extrabold text-teal-900">شكراً لتواصلك مع Blue Wave Nautique — وهران</p>
+        <p>تم استلام استفسارك بخصوص <strong>${escapeHtml(tripType)}</strong> باسم <strong>${escapeHtml(name)}</strong>.</p>
+        <p class="text-xs text-navy-800">للمتابعة السريعة يمكنك أيضاً التواصل مباشرة على <span dir="ltr" class="font-bold">+213 658 900 112</span> أو عبر البريد <span dir="ltr" class="font-bold">mohamedyacineboucheteur@gmail.com</span>.</p>
+        ${email ? `<p class="text-xs text-navy-700">البريد المدخل: <span dir="ltr">${escapeHtml(email)}</span></p>` : ''}
+      `;
+      inquiryFeedback.classList.remove('hidden');
+      showToast('تم إرسال استفسارك بنجاح');
+      contactForm.reset();
+    });
+
+    // =========================================================================
+    // FAQ ACCORDION LOGIC
+    // =========================================================================
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const isOpen = item.classList.contains('open');
+        item.classList.toggle('open', !isOpen);
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+
+    // =========================================================================
+    // MOBILE NAVIGATION MENU LOGIC
+    // =========================================================================
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden', isExpanded);
+      menuIconOpen.classList.toggle('hidden', !isExpanded);
+      menuIconClose.classList.toggle('hidden', isExpanded);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // =========================================================================
+    // UTILITIES: CLIPBOARD, TOAST & ESCAPING
+    // =========================================================================
+    function copyToClipboard(text, successMsg) {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg || 'تم النسخ');
+      } catch (err) {
+        showToast('تعذر النسخ تلقائياً');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsSingleQuote(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Set current year dynamically
+    document.getElementById('current-year').textContent = String(new Date().getFullYear());
+
+    // Initial Render
+    renderTrips();
+    populateBookingPackages();
+  </script>
+</body>
+</html>
